@@ -1,24 +1,28 @@
 /**
- * Pi Apps Platform client, following pi-apps/pi-platform-docs:
- *   script  https://sdk.minepi.com/pi-sdk.js
- *   Pi.init({ version: "2.0" })
- *   Pi.authenticate(['username', 'payments'], onIncompletePaymentFound)
- *   Pi.createPayment(paymentData, callbacks)  — U2A, needs a server approve + complete
+ * Pi Apps Platform client, following official Pi developer documentation:
+ *   Authentication: https://developers.minepi.com/docs/authenticate-user/Authentication
+ *   SDK Reference:  https://developers.minepi.com/docs/api-reference/SdkReference
+ *   Platform API:   https://developers.minepi.com/docs/api-reference/Platform
  *
- * Server steps (not called from the browser; the API key must stay on a server):
- *   GET  https://api.minepi.com/v2/me                          Bearer accessToken
- *   POST https://api.minepi.com/v2/payments/:id/approve        Key <server API key>
- *   POST https://api.minepi.com/v2/payments/:id/complete       Key <server API key>
- * A2U pool payouts: POST https://api.minepi.com/v2/payments with the developer keypair
- * (pi-apps/pi-sdk-integration-guide). This preview never starts a real createPayment,
- * because an unfinished payment blocks the pioneer until a server completes it.
+ * Client steps:
+ *   1. SDK loaded via <script src="https://sdk.minepi.com/pi-sdk.js"></script> in document <head>.
+ *   2. Await Pi.init({ version: "2.0" }) (do NOT pass sandbox; detected automatically).
+ *   3. Call Pi.authenticate(["username"], onIncompletePaymentFound).
+ *   4. Keep only accessToken; ignore browser-returned uid and username.
+ *   5. Exchange accessToken once on the server (src/lib/pi-server.ts) against App Studio:
+ *      POST https://backend.appstudio-u7cm9zhmha0ruwv8.piappengine.com/pi/auth/v1/login
+ *      and trust only the returned sessionToken + user.{uid, username}.
  */
 
-export const PI_SDK_URL = "https://sdk.minepi.com/pi-sdk.js";
+import { PI_DEFAULTS, type PiScope } from "@/lib/pi-config";
+import { approvePiPayment, cancelPiPayment, completePiPayment, verifyPiSession } from "@/lib/pi-server";
+
+export const PI_SDK_URL = PI_DEFAULTS.sdkUrl;
 
 export interface Pioneer {
   uid: string;
   username: string;
+  walletAddress?: string;
   mode: "pi" | "sandbox";
 }
 
@@ -43,9 +47,9 @@ interface PiAuthResult {
 }
 
 interface PiGlobal {
-  init: (config: { version: "2.0"; sandbox?: boolean }) => Promise<void>;
+  init: (config: { version: "2.0" }) => Promise<void>;
   authenticate: (
-    scopes: Array<"username" | "payments" | "wallet_address">,
+    scopes: PiScope[],
     onIncompletePaymentFound: (payment: PiPaymentDTO) => void,
   ) => Promise<PiAuthResult>;
   createPayment: (
@@ -65,7 +69,7 @@ declare global {
   }
 }
 
-let inited = false;
+let initPromise: Promise<void> | null = null;
 
 export function inPiBrowser(): boolean {
   return typeof navigator !== "undefined" && /PiBrowser/i.test(navigator.userAgent);
@@ -76,7 +80,7 @@ function loadScript(): Promise<PiGlobal> {
   if (window.Pi) return Promise.resolve(window.Pi);
   return new Promise((resolve, reject) => {
     const finish = () => (window.Pi ? resolve(window.Pi) : reject(new Error("Pi SDK loaded without window.Pi")));
-    const existing = document.querySelector<HTMLScriptElement>("script[data-pi-sdk]");
+    const existing = document.querySelector<HTMLScriptElement>('script[src="https://sdk.minepi.com/pi-sdk.js"]');
     if (existing) {
       existing.addEventListener("load", finish, { once: true });
       existing.addEventListener("error", () => reject(new Error("Pi SDK failed to load")), { once: true });
@@ -85,40 +89,143 @@ function loadScript(): Promise<PiGlobal> {
     const script = document.createElement("script");
     script.src = PI_SDK_URL;
     script.async = true;
-    script.dataset.piSdk = "1";
     script.onload = finish;
     script.onerror = () => reject(new Error("Could not reach sdk.minepi.com. Open Hype4Pi inside Pi Browser."));
     document.head.appendChild(script);
   });
 }
 
-/** Authenticates with scopes username + payments. Access token stays in memory only. */
+async function ensurePiInit(): Promise<PiGlobal> {
+  const Pi = await loadScript();
+  if (!initPromise) {
+    initPromise = Promise.resolve(Pi.init({ version: "2.0" })).catch((err) => {
+      initPromise = null;
+      throw err;
+    });
+  }
+  await initPromise;
+  return Pi;
+}
+
+/**
+ * Authenticates the Pioneer using Pi.authenticate(["username"], onIncompletePaymentFound),
+ * ignores browser-supplied uid/username, and exchanges accessToken on the server via App Studio.
+ * Returns only the App Studio-verified identity plus in-memory tokens.
+ */
 export async function authenticatePioneer(
   onIncompletePaymentFound: (payment: PiPaymentDTO) => void,
-): Promise<{ pioneer: Pioneer; accessToken: string }> {
-  const Pi = await loadScript();
-  if (!inited) {
-    await Pi.init({ version: "2.0", sandbox: false });
-    inited = true;
-  }
-  const auth = await Pi.authenticate(["username", "payments"], onIncompletePaymentFound);
+): Promise<{ pioneer: Pioneer; accessToken: string; sessionToken: string }> {
+  const Pi = await ensurePiInit();
+  const auth = await Pi.authenticate(["username"], onIncompletePaymentFound);
+  const accessToken = auth.accessToken;
+
+  // Exchange accessToken server-side with App Studio (one exchange per sign-in).
+  // Ignore auth.user.uid and auth.user.username from the browser.
+  const verified = await verifyPiSession({
+    data: { accessToken },
+  });
+
   return {
-    pioneer: { uid: auth.user.uid, username: auth.user.username, mode: "pi" },
-    accessToken: auth.accessToken,
+    pioneer: {
+      uid: verified.user.uid,
+      username: verified.user.username,
+      mode: "pi",
+    },
+    accessToken,
+    sessionToken: verified.sessionToken,
   };
 }
 
 export interface PaymentIntent {
   amount: number;
   memo: string;
-  metadata: Record<string, unknown>;
+  metadata: {
+    trackId: string;
+    purpose: "pool_cosign" | "edition_mint" | "tip";
+    app: string;
+  };
 }
 
-/** Shape passed to Pi.createPayment. Fired only when a server key can approve it. */
-export function buildPaymentIntent(trackTitle: string, trackId: string): PaymentIntent {
+/** Shape passed to Pi.createPayment using configured defaults. */
+export function buildPaymentIntent(
+  trackTitle: string,
+  trackId: string,
+  amount: number = PI_DEFAULTS.defaultCosignAmount,
+): PaymentIntent {
   return {
-    amount: 1,
+    amount,
     memo: `Hype4Pi pool co-sign — ${trackTitle}`.slice(0, 100),
-    metadata: { trackId, purpose: "pool-cosign", app: "hype4pi" },
+    metadata: { trackId, purpose: "pool_cosign", app: "hype4pi" },
   };
+}
+
+export type PiPaymentLifecycleEvent =
+  | { phase: "approving"; paymentId: string }
+  | { phase: "completing"; paymentId: string; txid: string }
+  | { phase: "completed"; paymentId: string; txid: string }
+  | { phase: "cancelled"; paymentId: string }
+  | { phase: "error"; message: string; paymentId?: string };
+
+/**
+ * Runs the full 3-phase U2A payment flow against src/lib/pi-server.ts.
+ * Only invoke when getPiServerStatus().apiConfigured is true.
+ */
+export async function submitPiPayment(
+  intent: PaymentIntent,
+  accessToken: string,
+  onEvent?: (event: PiPaymentLifecycleEvent) => void,
+): Promise<void> {
+  const Pi = await ensurePiInit();
+
+  return new Promise((resolve, reject) => {
+    Pi.createPayment(intent, {
+      onReadyForServerApproval: async (paymentId) => {
+        onEvent?.({ phase: "approving", paymentId });
+        try {
+          await approvePiPayment({
+            data: {
+              accessToken,
+              paymentId,
+              amount: intent.amount,
+              memo: intent.memo,
+              trackId: intent.metadata.trackId,
+              purpose: intent.metadata.purpose,
+            },
+          });
+        } catch (err) {
+          const message = err instanceof Error ? err.message : "Server approval failed.";
+          onEvent?.({ phase: "error", message, paymentId });
+          reject(new Error(message));
+        }
+      },
+      onReadyForServerCompletion: async (paymentId, txid) => {
+        onEvent?.({ phase: "completing", paymentId, txid });
+        try {
+          await completePiPayment({
+            data: { accessToken, paymentId, txid },
+          });
+          onEvent?.({ phase: "completed", paymentId, txid });
+          resolve();
+        } catch (err) {
+          const message = err instanceof Error ? err.message : "Server completion failed.";
+          onEvent?.({ phase: "error", message, paymentId });
+          reject(new Error(message));
+        }
+      },
+      onCancel: async (paymentId) => {
+        try {
+          await cancelPiPayment({ data: { accessToken, paymentId } });
+        } catch {
+          /* ignore server cancel sync error when user already backed out */
+        }
+        onEvent?.({ phase: "cancelled", paymentId });
+        resolve();
+      },
+      onError: (error, payment) => {
+        const message = error?.message || "Pi payment failed.";
+        onEvent?.({ phase: "error", message, paymentId: payment?.identifier });
+        reject(new Error(message));
+      },
+    });
+  });
 }

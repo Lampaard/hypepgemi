@@ -35,6 +35,7 @@ export const Route = createRootRoute({
     <html lang="en" suppressHydrationWarning>
       <head>
         <HeadContent />
+        <script src="https://sdk.minepi.com/pi-sdk.js" />
       </head>
       <body>
         <PreviewHostBridge />

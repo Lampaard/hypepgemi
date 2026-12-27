@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from "react";
 import { toast } from "sonner";
+import { MeshFlowButton } from "@/components/bits/MeshFlowButton";
 import { formatPi, POOL_SHARE } from "@/lib/hype-data";
 import { useHype } from "@/lib/hype-store";
 import { ApprovalBar } from "./approval-bar";
@@ -66,16 +67,14 @@ export function CouncilView() {
                 <p className="min-w-0 flex-1 truncate font-semibold">{t.title}</p>
               </div>
               <ApprovalBar stats={stats(t)} />
-              <button
-                type="button"
-                className="h-11 w-full rounded-xl bg-surface-2 text-sm font-semibold"
+              <MeshFlowButton
                 onClick={() => {
                   forceMint(t.id);
                   toast.success(`“${t.title}” minted by council`);
                 }}
               >
                 Mint now
-              </button>
+              </MeshFlowButton>
             </article>
           ))}
         </div>

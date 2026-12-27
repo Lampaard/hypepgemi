@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { Disc3, Flame, Landmark, Plus, ShieldCheck, type LucideIcon } from "lucide-react";
 import { Toaster } from "sonner";
+import { SpecularButton } from "@/components/bits/SpecularButton";
 import { HypeProvider, useHype } from "@/lib/hype-store";
 import { cn } from "@/lib/utils";
 import { ChainView } from "./chain-view";
@@ -64,29 +65,26 @@ function NavButton({
   center?: boolean;
 }) {
   return (
-    <button
-      type="button"
+    <SpecularButton
+      active={active}
       onClick={() => onChange(id)}
       aria-current={active ? "page" : undefined}
-      className={cn(
-        "flex min-h-11 min-w-14 flex-col items-center justify-center gap-1 rounded-xl px-2 py-1.5 text-xs font-medium",
-        active ? "text-cyan" : "text-muted",
-      )}
+      className="min-w-14 flex-1"
     >
       {center ? (
         <span
           className={cn(
-            "flex size-9 items-center justify-center rounded-full",
-            active ? "bg-cyan text-cyan-ink" : "bg-surface-2 text-fg",
+            "flex size-7 items-center justify-center rounded-full",
+            active ? "bg-cyan text-cyan-ink shadow-[0_0_12px_rgba(62,240,224,0.45)]" : "bg-surface-2 text-fg",
           )}
         >
-          <Icon className="size-5" strokeWidth={2.5} />
+          <Icon className="size-4" strokeWidth={2.5} />
         </span>
       ) : (
-        <Icon className="size-5" />
+        <Icon className="size-[18px]" />
       )}
-      {label}
-    </button>
+      <span>{label}</span>
+    </SpecularButton>
   );
 }
 
@@ -155,9 +153,9 @@ function Shell() {
         <div className="fixed inset-x-0 bottom-0 z-40 mx-auto w-full max-w-6xl lg:pl-[15rem]">
           <MiniPlayer />
           <nav aria-label="Main" className="glass rounded-t-3xl border-b-0 lg:hidden">
-            <ul className="flex items-end justify-around px-1 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))]">
+            <ul className="grid grid-cols-5 items-stretch gap-1.5 px-2 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))]">
               {TABS.map((item) => (
-                <li key={item.id}>
+                <li key={item.id} className="flex">
                   <NavButton {...item} active={tab === item.id} onChange={setTab} center={item.id === "drop"} />
                 </li>
               ))}

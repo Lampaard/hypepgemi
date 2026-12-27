@@ -9,13 +9,13 @@ import {
   type ReactNode,
   type RefObject,
 } from "react";
-import { ChevronDown, Pause, Play, Share2, SkipBack, SkipForward, Volume2, VolumeX } from "lucide-react";
+import { ChevronDown, Share2, SkipBack, SkipForward, Volume2, VolumeX } from "lucide-react";
 import { toast } from "sonner";
 import { formatTime, parseYouTubeId, type Track } from "@/lib/hype-data";
 import { useHype } from "@/lib/hype-store";
 import { cn } from "@/lib/utils";
+import { StrandsPlayButton } from "@/components/bits/StrandsPlayButton";
 import { CoverArt } from "./cover-art";
-import { Visualizer } from "./visualizer";
 
 interface PlayerContextValue {
   track: Track | null;
@@ -197,20 +197,17 @@ export function MiniPlayer() {
             <p className="truncate text-xs text-muted">{p.track.artist}</p>
           </div>
         </button>
-        <button
-          type="button"
+        <StrandsPlayButton
+          playing={p.playing}
           onClick={p.toggle}
-          aria-label={p.playing ? "Pause" : "Play"}
-          className="flex size-11 items-center justify-center rounded-full bg-cyan text-cyan-ink transition-transform duration-150 active:scale-[0.96]"
-        >
-          {p.playing ? <Pause className="size-5" /> : <Play className="size-5 translate-x-px" />}
-        </button>
+          aria-label={p.playing ? "Stop" : "Play"}
+        />
         <button type="button" onClick={p.next} aria-label="Next track" className="flex size-11 items-center justify-center rounded-full">
           <SkipForward className="size-5" />
         </button>
       </div>
-      <div className="absolute inset-x-0 bottom-0 h-0.5 bg-surface-2">
-        <div className="h-full bg-cyan" style={{ width: `${pct}%` }} />
+      <div className="absolute inset-x-0 bottom-0 h-1 bg-surface-2">
+        <div className="sparkle-bar sparkle-bar-cyan h-full rounded-r-full transition-[width] duration-200" style={{ width: `${pct}%` }} />
       </div>
     </div>
   );
@@ -304,8 +301,6 @@ export function FullPlayer() {
           )}
         </div>
 
-        <Visualizer playing={p.playing} />
-
         {t && (
           <div className="space-y-4">
             <div className="space-y-1.5">
@@ -398,15 +393,24 @@ export function FullPlayer() {
         )}
 
         <div className="space-y-2">
-          <input
-            aria-label="Seek"
-            type="range"
-            min={0}
-            max={Math.max(p.duration, 1)}
-            step={1}
-            value={Math.min(p.position, Math.max(p.duration, 1))}
-            onChange={(e) => p.seek(Number(e.target.value))}
-          />
+          <div className="relative flex h-4 items-center">
+            <div className="pointer-events-none absolute inset-x-0 h-1.5 overflow-hidden rounded-full bg-surface-2">
+              <div
+                className="sparkle-bar sparkle-bar-cyan h-full rounded-full"
+                style={{ width: `${p.duration > 0 ? Math.min(100, (p.position / p.duration) * 100) : 0}%` }}
+              />
+            </div>
+            <input
+              aria-label="Seek"
+              type="range"
+              min={0}
+              max={Math.max(p.duration, 1)}
+              step={1}
+              value={Math.min(p.position, Math.max(p.duration, 1))}
+              onChange={(e) => p.seek(Number(e.target.value))}
+              className="relative z-10 bg-transparent!"
+            />
+          </div>
           <div className="flex justify-between text-xs text-muted tabular-nums">
             <span>{formatTime(p.position)}</span>
             <span>{formatTime(p.duration)}</span>
@@ -417,14 +421,12 @@ export function FullPlayer() {
           <button type="button" onClick={p.prev} aria-label="Previous track" className="flex size-12 items-center justify-center rounded-full">
             <SkipBack className="size-6" />
           </button>
-          <button
-            type="button"
+          <StrandsPlayButton
+            variant="hero"
+            playing={p.playing}
             onClick={p.toggle}
-            aria-label={p.playing ? "Pause" : "Play"}
-            className="flex size-20 items-center justify-center rounded-full bg-cyan text-cyan-ink glow-cyan transition-transform duration-150 active:scale-[0.96]"
-          >
-            {p.playing ? <Pause className="size-8" /> : <Play className="size-8 translate-x-0.5" />}
-          </button>
+            aria-label={p.playing ? "Stop" : "Play"}
+          />
           <button type="button" onClick={p.next} aria-label="Next track" className="flex size-12 items-center justify-center rounded-full">
             <SkipForward className="size-6" />
           </button>

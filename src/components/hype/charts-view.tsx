@@ -1,6 +1,7 @@
-import { Headphones, Pause, Play, ThumbsDown, ThumbsUp } from "lucide-react";
+import { Headphones, ThumbsDown, ThumbsUp } from "lucide-react";
 import { toast } from "sonner";
 import PeekRating from "@/components/bits/PeekRating";
+import { StrandsPlayButton } from "@/components/bits/StrandsPlayButton";
 import { compact, type Track } from "@/lib/hype-data";
 import { useHype } from "@/lib/hype-store";
 import { cn } from "@/lib/utils";
@@ -57,14 +58,11 @@ function TrackRow({ track, queue, rank }: { track: Track; queue: Track[]; rank: 
           </div>
         </div>
       </button>
-      <button
-        type="button"
+      <StrandsPlayButton
+        playing={isPlaying}
         onClick={() => (active ? player.toggle() : player.play(track, queue))}
-        aria-label={isPlaying ? `Pause ${track.title}` : `Play ${track.title}`}
-        className="flex size-11 shrink-0 items-center justify-center rounded-full bg-cyan text-cyan-ink transition-transform duration-150 active:scale-[0.96]"
-      >
-        {isPlaying ? <Pause className="size-5" /> : <Play className="size-5 translate-x-px" />}
-      </button>
+        aria-label={isPlaying ? `Stop ${track.title}` : `Play ${track.title}`}
+      />
     </div>
   );
 }
@@ -134,14 +132,19 @@ export function ChartsView({ pane, onPane }: { pane: "charts" | "vote"; onPane: 
           </div>
           <div className="relative min-w-0 space-y-1.5">
             <div className="flex items-center justify-between gap-2">
-              <h1 className="type-display text-fg">
-                Hype<span className="glow-gold text-gold">4</span>Pi
+              <h1 className="type-display relative inline-flex items-baseline pb-1">
+                <span className="hype-wordmark-text">Hype</span>
+                <span className="hype-four-gold mx-0.5 font-extrabold">4</span>
+                <span className="hype-wordmark-text">Pi</span>
+                <span aria-hidden="true" className="hype-wordmark-underline" />
               </h1>
               <span className="type-meta hidden items-center gap-2 text-muted sm:flex">
                 <span className="font-semibold text-gold">@{pioneer.username}</span>
               </span>
             </div>
-            <p className="type-body max-w-md text-fg/85">The stream is the YouTube video. 70% weighted approval mints the edition.</p>
+            <p className="font-display max-w-md bg-gradient-to-r from-cyan via-fg to-gold-soft bg-clip-text text-sm leading-snug font-semibold tracking-[0.015em] text-transparent sm:text-[0.95rem]">
+              Stream YouTube drops. Vote with Pi weight. Mint the next edition.
+            </p>
           </div>
         </div>
       </section>
@@ -159,24 +162,47 @@ export function ChartsView({ pane, onPane }: { pane: "charts" | "vote"; onPane: 
         ))}
       </dl>
 
-      <div role="tablist" aria-label="Library" className="grid grid-cols-2 rounded-2xl bg-surface p-1">
+      <div role="tablist" aria-label="Library" className="grid grid-cols-2 gap-2.5 rounded-2xl border border-white/8 bg-bg/55 p-1.5 backdrop-blur-md">
         {(
           [
             ["charts", "Charts"],
             ["vote", `Vote · ${voting.length}`],
           ] as const
-        ).map(([id, label]) => (
-          <button
-            key={id}
-            type="button"
-            role="tab"
-            aria-selected={pane === id}
-            onClick={() => onPane(id)}
-            className={cn("h-11 rounded-xl text-sm font-semibold transition-colors", pane === id ? "bg-surface-2 text-fg" : "text-muted")}
-          >
-            {label}
-          </button>
-        ))}
+        ).map(([id, label]) => {
+          const active = pane === id;
+          return (
+            <button
+              key={id}
+              type="button"
+              role="tab"
+              aria-selected={active}
+              onClick={() => onPane(id)}
+              className={cn(
+                "relative flex h-12 items-center justify-center gap-2 overflow-hidden rounded-xl border text-sm font-bold tracking-wide transition-all duration-150 ease-out active:translate-y-[2px]",
+                active
+                  ? "border-cyan/65 bg-gradient-to-b from-cyan/24 via-surface-2 to-violet/22 text-fg shadow-[inset_0_1px_0_rgba(255,255,255,0.24),0_3px_0_rgba(6,44,42,0.92),0_0_20px_rgba(62,240,224,0.26)] active:shadow-[inset_0_2px_6px_rgba(0,0,0,0.45),0_1px_0_rgba(6,44,42,0.9)]"
+                  : "border-white/14 bg-gradient-to-b from-surface-2/85 to-surface/95 text-muted shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_3px_0_rgba(0,0,0,0.5),0_6px_14px_rgba(0,0,0,0.28)] hover:-translate-y-px hover:border-cyan/40 hover:text-fg hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_4px_0_rgba(0,0,0,0.52),0_0_14px_rgba(62,240,224,0.16)] active:shadow-[inset_0_2px_5px_rgba(0,0,0,0.5),0_1px_0_rgba(0,0,0,0.45)]",
+              )}
+            >
+              <span
+                aria-hidden="true"
+                className={cn(
+                  "size-1.5 rounded-full transition-all duration-150",
+                  active
+                    ? "bg-cyan shadow-[0_0_8px_rgba(62,240,224,0.95)]"
+                    : "bg-white/25",
+                )}
+              />
+              <span>{label}</span>
+              {active && (
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-4 bottom-0 h-[2px] rounded-full bg-gradient-to-r from-transparent via-cyan to-transparent"
+                />
+              )}
+            </button>
+          );
+        })}
       </div>
 
       {pane === "charts" ? (

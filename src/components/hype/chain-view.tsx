@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Copy, Share2 } from "lucide-react";
 import { toast } from "sonner";
 import {
@@ -11,6 +11,8 @@ import {
   RATES,
   SIGNERS,
 } from "@/lib/hype-data";
+import { PI_DB_TABLES, PI_DEFAULTS, PI_ENV_TABLE } from "@/lib/pi-config";
+import { getPiServerStatus, type PiServerStatus } from "@/lib/pi-server";
 import { useHype } from "@/lib/hype-store";
 import { GlitchTitle, PageEnter, StrandOrb } from "./motion";
 
@@ -19,10 +21,25 @@ export function ChainView() {
     useHype();
   const [code, setCode] = useState("");
   const [name, setName] = useState(pioneer.username);
+  const [piStatus, setPiStatus] = useState<PiServerStatus | null>(null);
   const streams = Object.values(profile.plays).reduce((a, b) => a + b, 0);
   const invite = `H4P-${pioneer.username.toUpperCase().slice(0, 10)}`;
   const rewardsTotal = profile.rewards.reduce((a, r) => a + r.amount, 0);
   const poolTotal = minted.reduce((sum, t) => sum + stats(t).pool, 0);
+
+  useEffect(() => {
+    let active = true;
+    getPiServerStatus()
+      .then((res) => {
+        if (active) setPiStatus(res);
+      })
+      .catch(() => {
+        /* non-blocking status fetch */
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const rows = [
     { label: "Streams", count: streams, rate: RATES.stream },
@@ -73,8 +90,11 @@ export function ChainView() {
           ].map(([label, share]) => (
             <li key={String(label)} className="flex items-center gap-3">
               <span className="w-36 shrink-0 text-muted">{label}</span>
-              <span className="h-2 flex-1 overflow-hidden rounded-full bg-surface-2">
-                <span className="block h-full rounded-full bg-cyan" style={{ width: `${Number(share) * 100}%` }} />
+              <span className="h-2.5 flex-1 overflow-hidden rounded-full bg-surface-2">
+                <span
+                  className={`sparkle-bar block h-full rounded-full ${Number(share) >= 0.5 ? "sparkle-bar-cyan" : "sparkle-bar-violet"}`}
+                  style={{ width: `${Number(share) * 100}%` }}
+                />
               </span>
               <span className="w-10 text-right font-semibold tabular-nums">{Number(share) * 100}%</span>
             </li>
@@ -162,8 +182,8 @@ export function ChainView() {
         <h2 className="font-display text-lg font-bold">Pioneer session</h2>
         <p className="text-sm text-muted">
           {pioneer.mode === "pi"
-            ? `Signed in with Pi as @${pioneer.username}. Identity came from Pi.authenticate(scopes: username, payments).`
-            : "Sandbox pioneer. Inside Pi Browser, Connect uses the official SDK at sdk.minepi.com and only keeps the username."}
+            ? `Signed in with Pi as @${pioneer.username}. Verified server-side via App Studio login exchange.`
+            : `Sandbox pioneer. Inside Pi Browser, Connect calls Pi.init({ version: "2.0" }), Pi.authenticate(["username"]), and verifies the token via App Studio.`}
         </p>
         {pioneer.mode === "sandbox" && (
           <form
@@ -194,9 +214,68 @@ export function ChainView() {
         {piError && <p className="text-xs text-danger">{piError}</p>}
         {incomplete && (
           <p className="text-xs text-gold">
-            Pi reported an unfinished payment ({incomplete.identifier}). Finish it in the wallet before starting another. This app will not create a new one without a server.
+            Pi reported an unfinished payment ({incomplete.identifier}). Finish it in the wallet before starting another.
           </p>
         )}
+      </section>
+
+      <section className="glass space-y-3 rounded-card p-4">
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <h2 className="font-display text-lg font-bold">Pi App Defaults</h2>
+          <span className="type-meta text-gold">{piStatus?.license ?? PI_DEFAULTS.license}</span>
+        </div>
+        <dl className="grid grid-cols-2 gap-2 text-xs">
+          <div className="rounded-xl bg-surface-2 px-3 py-2">
+            <dt className="text-muted">Network</dt>
+            <dd className="font-semibold text-fg">
+              {piStatus?.network ?? PI_DEFAULTS.network} · sandbox {String(piStatus?.sandbox ?? PI_DEFAULTS.sandbox)}
+            </dd>
+          </div>
+          <div className="rounded-xl bg-surface-2 px-3 py-2">
+            <dt className="text-muted">Database</dt>
+            <dd className="font-semibold text-fg">{piStatus?.dbSource === "neon" ? "PostgreSQL" : "Embedded PGLite"}</dd>
+          </div>
+          <div className="rounded-xl bg-surface-2 px-3 py-2">
+            <dt className="text-muted">Platform API key</dt>
+            <dd className={piStatus?.apiConfigured ? "font-semibold text-cyan" : "font-semibold text-gold"}>
+              {piStatus?.apiConfigured ? "Configured" : "Awaiting PI_API_KEY"}
+            </dd>
+          </div>
+          <div className="rounded-xl bg-surface-2 px-3 py-2">
+            <dt className="text-muted">Multi-sig default</dt>
+            <dd className="font-semibold text-fg">
+              {piStatus?.multisig.threshold ?? PI_DEFAULTS.multisig.threshold} of{" "}
+              {piStatus?.multisig.total ?? PI_DEFAULTS.multisig.total}
+            </dd>
+          </div>
+        </dl>
+
+        <div className="overflow-x-auto rounded-xl border border-line">
+          <table className="w-full min-w-[30rem] border-collapse text-left text-xs">
+            <thead className="bg-surface-2 text-muted">
+              <tr>
+                <th className="px-2.5 py-2 font-semibold">Variable</th>
+                <th className="px-2.5 py-2 font-semibold">Scope</th>
+                <th className="px-2.5 py-2 font-semibold">Default</th>
+                <th className="px-2.5 py-2 font-semibold">Purpose</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-line">
+              {PI_ENV_TABLE.map((row) => (
+                <tr key={row.name}>
+                  <td className="px-2.5 py-1.5 font-mono text-[11px] text-cyan">{row.name}</td>
+                  <td className="px-2.5 py-1.5 text-muted">{row.scope}</td>
+                  <td className="px-2.5 py-1.5 font-mono text-[11px] text-fg/85">{row.defaultValue}</td>
+                  <td className="px-2.5 py-1.5 text-muted">{row.purpose}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        <p className="type-meta text-muted">
+          Base SQL tables (<code>migrations/0001_pi_base.sql</code>): {PI_DB_TABLES.join(", ")}.
+        </p>
       </section>
 
       <section aria-label="Ledger" className="space-y-2">

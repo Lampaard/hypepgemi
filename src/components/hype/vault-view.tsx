@@ -1,32 +1,55 @@
-import { Lock, Play, Vault } from "lucide-react";
+import { Lock, Vault } from "lucide-react";
 import { toast } from "sonner";
+import { StrandsPlayButton } from "@/components/bits/StrandsPlayButton";
 import { formatPi, POOL_SHARE } from "@/lib/hype-data";
-import { buildPaymentIntent } from "@/lib/pi-sdk";
+import { PI_DEFAULTS } from "@/lib/pi-config";
+import { buildPaymentIntent, submitPiPayment } from "@/lib/pi-sdk";
+import { getPiServerStatus } from "@/lib/pi-server";
 import { useHype } from "@/lib/hype-store";
 import { CoverArt } from "./cover-art";
 import { GlitchTitle, PageEnter, StrandOrb } from "./motion";
 import { usePlayer } from "./player";
 
 export function VaultView({ onVote }: { onVote: () => void }) {
-  const { owned, stats, pioneer, recordIntent } = useHype();
+  const { owned, stats, pioneer, piAccessToken, recordIntent } = useHype();
   const player = usePlayer();
   const totalShare = owned.reduce((sum, t) => sum + stats(t).poolShare, 0);
 
-  function cosign(title: string, id: string) {
-    const intent = buildPaymentIntent(title, id);
-    if (pioneer.mode !== "pi") {
+  async function cosign(title: string, id: string) {
+    const intent = buildPaymentIntent(title, id, PI_DEFAULTS.defaultCosignAmount);
+    if (pioneer.mode !== "pi" || !piAccessToken) {
       recordIntent(
         `Sandbox co-sign · ${intent.amount} π`,
-        `${intent.memo}. In Pi Browser this becomes Pi.createPayment, then the server approves and completes it.`,
+        `${intent.memo}. In Pi Browser this triggers Pi.createPayment using the default U2A flow.`,
       );
       toast.success("Co-sign recorded in your ledger. No chain payment in sandbox.");
       return;
     }
-    recordIntent(
-      "U2A payment prepared, not sent",
-      `Pi.createPayment({ amount: ${intent.amount}, memo, metadata.trackId }) needs POST /v2/payments/:id/approve with the server API key. Not fired, so your wallet stays clear of an incomplete payment.`,
-    );
-    toast("Payment payload is in the chain ledger. Server approval is required before it can be sent.");
+
+    try {
+      const status = await getPiServerStatus();
+      if (!status.apiConfigured) {
+        recordIntent(
+          "U2A payment prepared, awaiting PI_API_KEY",
+          `Set PI_API_KEY on the server to enable POST /v2/payments/:id/approve & /complete (${intent.amount} π).`,
+        );
+        toast("Add PI_API_KEY in server environment variables before firing live Pi payments.");
+        return;
+      }
+
+      await submitPiPayment(intent, piAccessToken, (event) => {
+        if (event.phase === "completed") {
+          recordIntent(`Co-signed ${intent.amount} π`, `${intent.memo} · tx ${event.txid.slice(0, 12)}…`);
+          toast.success("Pi payment completed and recorded.");
+        } else if (event.phase === "cancelled") {
+          toast("Payment cancelled.");
+        } else if (event.phase === "error") {
+          toast.error(event.message);
+        }
+      });
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : "Could not start Pi payment.");
+    }
   }
 
   return (
@@ -72,14 +95,12 @@ export function VaultView({ onVote }: { onVote: () => void }) {
                   <span className="absolute top-2 left-2 inline-flex items-center gap-1 rounded-full bg-gold px-2 py-1 text-xs font-bold text-cyan-ink">
                     <Lock className="size-3" /> Owned
                   </span>
-                  <button
-                    type="button"
-                    onClick={() => player.play(t, owned, true)}
-                    aria-label={`Play ${t.title}`}
-                    className="absolute right-2 bottom-2 flex size-11 items-center justify-center rounded-full bg-cyan text-cyan-ink glow-cyan"
-                  >
-                    <Play className="size-5 translate-x-px" />
-                  </button>
+                  <StrandsPlayButton
+                    playing={player.track?.id === t.id && player.playing}
+                    onClick={() => (player.track?.id === t.id ? player.toggle() : player.play(t, owned, true))}
+                    aria-label={player.track?.id === t.id && player.playing ? `Stop ${t.title}` : `Play ${t.title}`}
+                    className="absolute right-2 bottom-2"
+                  />
                 </div>
                 <div className="space-y-1 p-3">
                   <p className="truncate font-semibold">{t.title}</p>

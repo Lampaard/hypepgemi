@@ -1,0 +1,24 @@
+Pi Open Source (PiOS) License Notice — Hype4Pi
+
+This project is configured for distribution within the Pi Network ecosystem
+under the Pi Open Source (PiOS) licensing guidelines:
+https://developers.minepi.com/docs/concepts/License
+
+Official PiOS terms grant permission to use, copy, modify, merge, publish,
+and distribute this software solely for developing, running, and promoting
+applications on the official Pi Network ecosystem.
+
+Restrictions:
+1. Do not use this software or derivative works in a way that infringes
+   Pi Network intellectual property rights.
+2. Do not attempt to hack, disrupt, or bypass Pi Network systems, wallets,
+   or verification processes.
+3. Do not use this software or derivative works to build products or services
+   that compete with Pi Network.
+
+Trademark Notice:
+Pi, Pi Network, and the Pi logo are trademarks of the Pi Community Company.
+Hype4Pi is an independent community music application built for Pi Browser.
+Before publishing publicly, attach the full canonical PiOS license text from
+the official Pi Apps GitHub repository (pi-apps) if required by your registry
+submission.

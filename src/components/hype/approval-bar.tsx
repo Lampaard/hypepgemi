@@ -22,7 +22,7 @@ export function ApprovalBar({ stats }: { stats: TrackStats }) {
         className="relative h-2 overflow-hidden rounded-full bg-surface-2"
       >
         <div
-          className={`h-full rounded-full transition-[width] duration-500 ${passing ? "bg-cyan" : "bg-violet"}`}
+          className={`sparkle-bar h-full rounded-full transition-[width] duration-500 ${passing ? "sparkle-bar-cyan" : "sparkle-bar-violet"}`}
           style={{ width: `${Math.min(100, pct)}%` }}
         />
         <div className="absolute inset-y-0 w-px bg-fg/80" style={{ left: "70%" }} />

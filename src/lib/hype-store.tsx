@@ -72,6 +72,8 @@ function stamp(kind: LedgerEvent["kind"], title: string, detail: string): Ledger
 interface HypeContextValue {
   ready: boolean;
   pioneer: Pioneer;
+  piAccessToken: string | null;
+  piSessionToken: string | null;
   connecting: boolean;
   piError: string | null;
   incomplete: PiPaymentDTO | null;
@@ -115,6 +117,8 @@ function readJson<T>(key: string): T | null {
 
 export function HypeProvider({ children }: { children: ReactNode }) {
   const [pioneer, setPioneer] = useState<Pioneer>(SANDBOX);
+  const [piAccessToken, setPiAccessToken] = useState<string | null>(null);
+  const [piSessionToken, setPiSessionToken] = useState<string | null>(null);
   const [profile, setProfile] = useState<Profile>(EMPTY_PROFILE);
   const [uploads, setUploads] = useState<Track[]>([]);
   const [ready, setReady] = useState(false);
@@ -345,8 +349,10 @@ export function HypeProvider({ children }: { children: ReactNode }) {
     setConnecting(true);
     setPiError(null);
     try {
-      const { pioneer: next } = await authenticatePioneer((payment) => setIncomplete(payment));
+      const { pioneer: next, accessToken, sessionToken } = await authenticatePioneer((payment) => setIncomplete(payment));
       setPioneer(next);
+      setPiAccessToken(accessToken);
+      setPiSessionToken(sessionToken);
     } catch (err) {
       setPiError(err instanceof Error ? err.message : "Pi authentication failed.");
     } finally {
@@ -363,6 +369,8 @@ export function HypeProvider({ children }: { children: ReactNode }) {
   const value: HypeContextValue = {
     ready,
     pioneer,
+    piAccessToken,
+    piSessionToken,
     connecting,
     piError,
     incomplete,
