@@ -1,8 +1,8 @@
 import { t as createServerRpc } from "./createServerRpc-DAydqu_B.mjs";
 import { n as createServerFn } from "./ssr.mjs";
-import { a as string, i as object, r as number, t as _enum } from "../_libs/zod.mjs";
-import { n as PI_DEFAULTS } from "./pi-config-zwLdjjxG.mjs";
-// node_modules/.nitro/vite/services/ssr/assets/pi-server-CxnVaUBN.js
+import { a as record, c as unknown, i as object, o as string, r as number, t as boolean } from "../_libs/zod.mjs";
+import { n as PI_DEFAULTS } from "./pi-config-BciuIYQK.mjs";
+// node_modules/.nitro/vite/services/ssr/assets/pi-server-D9cbBJEN.js
 var _0001_pi_base_default = "-- Hype4Pi — Base Postgres schema for Pi Wallets, Payments (U2A / A2U), NFT Editions & Voting\n-- Compatible with PostgreSQL / Neon and embedded PGLite (auto-applied by src/lib/db.ts).\n-- Safe to run repeatedly (IF NOT EXISTS).\n\ncreate table if not exists pi_users (\n  uid text primary key,\n  username text not null,\n  wallet_address text,\n  role text not null default 'pioneer' check (role in ('pioneer', 'artist', 'council', 'admin')),\n  vote_weight_bonus integer not null default 0,\n  created_at timestamptz not null default now(),\n  updated_at timestamptz not null default now()\n);\n\ncreate index if not exists idx_pi_users_username on pi_users (username);\n\ncreate table if not exists pi_wallets (\n  id text primary key,\n  user_uid text not null references pi_users (uid) on delete cascade,\n  address text not null unique,\n  label text not null default 'Primary Pi Wallet',\n  network text not null default 'testnet' check (network in ('testnet', 'mainnet')),\n  is_multisig boolean not null default false,\n  signer_role text,\n  verified_at timestamptz,\n  created_at timestamptz not null default now(),\n  updated_at timestamptz not null default now()\n);\n\ncreate index if not exists idx_pi_wallets_user on pi_wallets (user_uid);\n\ncreate table if not exists nft_editions (\n  id text primary key,\n  track_id text not null unique,\n  title text not null,\n  artist text not null,\n  artist_uid text references pi_users (uid) on delete set null,\n  youtube_url text not null,\n  metadata_uri text,\n  cover_url text,\n  license text not null default 'PiOS-1.0',\n  kind text not null default 'Human' check (kind in ('AI', 'Human')),\n  status text not null default 'voting' check (status in ('voting', 'minted', 'archived')),\n  pool_bps integer not null default 6000 check (pool_bps between 0 and 10000),\n  artist_bps integer not null default 2500 check (artist_bps between 0 and 10000),\n  platform_bps integer not null default 1000 check (platform_bps between 0 and 10000),\n  council_bps integer not null default 500 check (council_bps between 0 and 10000),\n  yes_weight integer not null default 0,\n  total_weight integer not null default 0,\n  total_pool_pi numeric(18, 7) not null default 0,\n  mint_txid text,\n  minted_at timestamptz,\n  created_at timestamptz not null default now(),\n  updated_at timestamptz not null default now(),\n  constraint chk_edition_bps_sum check (pool_bps + artist_bps + platform_bps + council_bps = 10000)\n);\n\ncreate index if not exists idx_nft_editions_status on nft_editions (status);\n\ncreate table if not exists nft_holdings (\n  id text primary key,\n  edition_id text not null references nft_editions (id) on delete cascade,\n  owner_uid text not null references pi_users (uid) on delete cascade,\n  share_bps integer not null default 100 check (share_bps between 1 and 10000),\n  source text not null default 'cosign' check (source in ('founding_vote', 'artist', 'cosign', 'transfer')),\n  txid text,\n  acquired_at timestamptz not null default now(),\n  constraint uq_nft_holding unique (edition_id, owner_uid)\n);\n\ncreate index if not exists idx_nft_holdings_owner on nft_holdings (owner_uid);\ncreate index if not exists idx_nft_holdings_edition on nft_holdings (edition_id);\n\ncreate table if not exists pi_payments (\n  payment_id text primary key,\n  user_uid text references pi_users (uid) on delete set null,\n  edition_id text references nft_editions (id) on delete set null,\n  direction text not null default 'U2A' check (direction in ('U2A', 'A2U')),\n  purpose text not null default 'pool_cosign' check (purpose in ('pool_cosign', 'edition_mint', 'pool_payout', 'tip')),\n  amount_pi numeric(18, 7) not null check (amount_pi > 0),\n  memo text not null,\n  metadata jsonb not null default '{}'::jsonb,\n  status text not null default 'created' check (status in ('created', 'approved', 'completed', 'cancelled', 'failed')),\n  txid text,\n  network text not null default 'testnet' check (network in ('testnet', 'mainnet')),\n  created_at timestamptz not null default now(),\n  updated_at timestamptz not null default now()\n);\n\ncreate index if not exists idx_pi_payments_user on pi_payments (user_uid, created_at desc);\ncreate index if not exists idx_pi_payments_status on pi_payments (status);\n\ncreate table if not exists pi_votes (\n  id text primary key,\n  edition_id text not null references nft_editions (id) on delete cascade,\n  voter_uid text not null references pi_users (uid) on delete cascade,\n  direction text not null check (direction in ('up', 'down')),\n  weight integer not null check (weight > 0),\n  created_at timestamptz not null default now(),\n  constraint uq_pi_vote unique (edition_id, voter_uid)\n);\n\ncreate index if not exists idx_pi_votes_edition on pi_votes (edition_id);\n\ncreate table if not exists pool_payouts (\n  id text primary key,\n  edition_id text not null references nft_editions (id) on delete cascade,\n  recipient_uid text references pi_users (uid) on delete set null,\n  recipient_wallet text not null,\n  amount_pi numeric(18, 7) not null check (amount_pi > 0),\n  approvals_count integer not null default 0,\n  required_approvals integer not null default 3,\n  payment_id text references pi_payments (payment_id) on delete set null,\n  status text not null default 'pending' check (status in ('pending', 'signed', 'sent', 'completed', 'failed')),\n  txid text,\n  created_at timestamptz not null default now(),\n  updated_at timestamptz not null default now()\n);\n\ncreate index if not exists idx_pool_payouts_edition on pool_payouts (edition_id);\n\ncreate table if not exists pi_ledger_events (\n  id text primary key,\n  actor_uid text references pi_users (uid) on delete set null,\n  edition_id text references nft_editions (id) on delete set null,\n  kind text not null,\n  title text not null,\n  detail text not null,\n  ref_id text,\n  created_at timestamptz not null default now()\n);\n\ncreate index if not exists idx_pi_ledger_created on pi_ledger_events (created_at desc);\n";
 /**
 * Migration bookkeeping shared by the two appliers — `scripts/migrate.mjs`
@@ -204,19 +204,23 @@ function readFloatEnv(key, fallback, min, max) {
 	const n = Number.parseFloat(raw);
 	return Number.isFinite(n) && n >= min && n <= max ? n : fallback;
 }
-/** Resolves PI_API_URL safely, restricting outbound calls to official Pi HTTPS hosts. */
+/** Resolves PI_API_URL safely, restricting outbound calls to official Pi HTTPS hosts and normalizing /v2. */
 function resolvePiApiUrl() {
 	const candidate = readEnv("PI_API_URL") ?? DEFAULT_PI_API_URL;
 	try {
 		const parsed = new URL(candidate);
 		if (parsed.protocol !== "https:" || !ALLOWED_PI_HOSTS.has(parsed.hostname)) return DEFAULT_PI_API_URL;
-		return parsed.toString().replace(/\/+$/, "");
+		const clean = parsed.toString().replace(/\/+$/, "");
+		return clean.endsWith("/v2") ? clean : `${clean}/v2`;
 	} catch {
 		return DEFAULT_PI_API_URL;
 	}
 }
 function resolveNetwork() {
 	return (readEnv("VITE_PI_NETWORK") ?? PI_DEFAULTS.network).toLowerCase() === "mainnet" ? "mainnet" : "testnet";
+}
+function resolveAuthorizedCosignAmount() {
+	return readFloatEnv("PI_DEFAULT_COSIGN_AMOUNT", readFloatEnv("VITE_PI_DEFAULT_COSIGN_AMOUNT", PI_DEFAULTS.defaultCosignAmount, 1e-4, 1e5), 1e-4, 1e5);
 }
 function resolveRoyaltySplitBps() {
 	const pool = readIntEnv("PI_EDITION_ROYALTY_POOL_BPS", PI_DEFAULTS.royaltySplitBps.pool, 0, 1e4);
@@ -231,6 +235,25 @@ function resolveRoyaltySplitBps() {
 		council
 	};
 }
+var piPlatformPaymentSchema = object({
+	identifier: string().min(4),
+	user_uid: string().min(1),
+	amount: number().finite().positive(),
+	memo: string(),
+	direction: string().optional(),
+	metadata: record(string(), unknown()).optional(),
+	status: object({
+		developer_approved: boolean().optional(),
+		transaction_verified: boolean().optional(),
+		developer_completed: boolean().optional(),
+		cancelled: boolean().optional(),
+		user_cancelled: boolean().optional()
+	}).optional(),
+	transaction: object({
+		txid: string().min(1),
+		verified: boolean().optional()
+	}).nullable().optional()
+});
 /**
 * Exchanges a Pi accessToken with App Studio backend (never calls Pi /v2/me directly).
 * Only the returned uid and username may be trusted as the caller's identity.
@@ -250,10 +273,47 @@ async function exchangePiAccessToken(accessToken) {
 	if (!parsed.success) throw new Error("App Studio returned an invalid authentication response.");
 	return parsed.data;
 }
+function readPiApiKey() {
+	return readEnv("PI_NETWORK_API_KEY") ?? readEnv("PI_API_KEY");
+}
 function requirePiApiKey() {
-	const apiKey = readEnv("PI_API_KEY");
-	if (!apiKey) throw new Error("PI_API_KEY is not configured on the server yet.");
+	const apiKey = readPiApiKey();
+	if (!apiKey) throw new Error("PI_NETWORK_API_KEY is not configured on the server yet.");
 	return apiKey;
+}
+/** Retrieves authoritative payment state from Pi Platform API (GET /v2/payments/:id). */
+async function fetchPiPayment(apiUrl, apiKey, paymentId) {
+	const res = await fetch(`${apiUrl}/payments/${encodeURIComponent(paymentId)}`, {
+		method: "GET",
+		headers: {
+			Authorization: `Key ${apiKey}`,
+			Accept: "application/json"
+		},
+		signal: AbortSignal.timeout(1e4)
+	});
+	if (!res.ok) throw new Error(`Could not retrieve payment from Pi Platform API (${res.status}).`);
+	const parsed = piPlatformPaymentSchema.safeParse(await res.json());
+	if (!parsed.success) throw new Error("Pi Platform API returned an unexpected payment payload.");
+	return parsed.data;
+}
+/** Validates that a Pi-reported payment matches server-owned U2A offer rules and caller identity. */
+function validateU2APayment(remote, expectedUserUid, expectedTrackId) {
+	if (remote.direction && remote.direction !== "user_to_app") throw new Error("Only user_to_app payments are accepted by this endpoint.");
+	if (remote.user_uid !== expectedUserUid) throw new Error("Payment does not belong to the verified pioneer.");
+	const expectedAmount = resolveAuthorizedCosignAmount();
+	if (Math.abs(remote.amount - expectedAmount) > 1e-6) throw new Error(`Unexpected payment amount; expected ${expectedAmount} Pi.`);
+	const meta = remote.metadata ?? {};
+	const metaApp = typeof meta.app === "string" ? meta.app : void 0;
+	const metaPurpose = typeof meta.purpose === "string" ? meta.purpose : void 0;
+	const metaTrackId = typeof meta.trackId === "string" ? meta.trackId : void 0;
+	if (metaApp && metaApp !== "hype4pi") throw new Error("Payment metadata app mismatch.");
+	if (metaPurpose && metaPurpose !== "pool_cosign") throw new Error("Unsupported payment purpose.");
+	if (expectedTrackId && metaTrackId && metaTrackId !== expectedTrackId) throw new Error("Payment metadata track mismatch.");
+	return {
+		trackId: metaTrackId ?? expectedTrackId,
+		purpose: "pool_cosign",
+		amount: expectedAmount
+	};
 }
 async function upsertVerifiedUser(user) {
 	await (await getSql())`
@@ -264,6 +324,44 @@ async function upsertVerifiedUser(user) {
           updated_at = now()
   `;
 }
+async function resolveEditionId(sql, trackId) {
+	if (!trackId) return null;
+	return (await sql`select id from nft_editions where track_id = ${trackId} limit 1`)[0]?.id ?? null;
+}
+/**
+* Atomically marks a verified payment completed and grants pool credit + holding exactly once.
+* Concurrent retries cannot double-fulfill because the conditional UPDATE only returns a row once.
+*/
+async function fulfillVerifiedPaymentOnce(sql, paymentId, userUid, txid) {
+	const row = (await sql`
+    update pi_payments
+    set status = ${"completed"}, txid = ${txid}, updated_at = now()
+    where payment_id = ${paymentId}
+      and user_uid = ${userUid}
+      and status <> ${"completed"}
+    returning edition_id, amount_pi::text
+  `)[0];
+	if (!row) return false;
+	if (row.edition_id) {
+		const amount = Number(row.amount_pi);
+		if (Number.isFinite(amount) && amount > 0) await sql`
+        update nft_editions
+        set total_pool_pi = total_pool_pi + ${amount}, updated_at = now()
+        where id = ${row.edition_id}
+      `;
+		await sql`
+      insert into nft_holdings (id, edition_id, owner_uid, share_bps, source, txid)
+      values (${`h-${row.edition_id}-${userUid}`}, ${row.edition_id}, ${userUid}, ${100}, ${"cosign"}, ${txid})
+      on conflict (edition_id, owner_uid) do nothing
+    `;
+	}
+	await sql`
+    insert into pi_ledger_events (id, actor_uid, edition_id, kind, title, detail, ref_id)
+    values (${`ev-${paymentId}-done`}, ${userUid}, ${row.edition_id ?? null}, ${"payment"}, ${"Pi payment completed"}, ${`Confirmed tx ${txid.slice(0, 12)}…`}, ${paymentId})
+    on conflict (id) do nothing
+  `;
+	return true;
+}
 var getPiServerStatus_createServerFn_handler = createServerRpc({
 	id: "8483e7aab4ea02e70cda55c6ca712585094a7b9086a6fb7e64713bb32ab83eb6",
 	name: "getPiServerStatus",
@@ -273,9 +371,9 @@ var getPiServerStatus = createServerFn({ method: "GET" }).handler(getPiServerSta
 	const sandboxRaw = readEnv("VITE_PI_SANDBOX");
 	const sandbox = sandboxRaw === void 0 ? PI_DEFAULTS.sandbox : sandboxRaw.toLowerCase() === "true" || sandboxRaw === "1";
 	return {
-		apiConfigured: Boolean(readEnv("PI_API_KEY")),
+		apiConfigured: Boolean(readPiApiKey()),
 		walletConfigured: Boolean(readEnv("PI_WALLET_ADDRESS")),
-		a2uConfigured: Boolean(readEnv("PI_WALLET_SECRET")),
+		a2uConfigured: Boolean(readEnv("PI_WALLET_SECRET") ?? readEnv("PI_WALLET_SEED")),
 		dbSource,
 		network: resolveNetwork(),
 		sandbox,
@@ -316,16 +414,9 @@ var verifyPiSession = createServerFn({ method: "POST" }).validator((input) => ve
 var approvePaymentSchema = object({
 	accessToken: string().min(10).max(4096),
 	paymentId: string().min(4).max(128).regex(/^[A-Za-z0-9_-]+$/),
-	amount: number().finite().positive().max(1e6),
-	memo: string().min(1).max(100),
-	trackId: string().min(1).max(120).optional(),
-	purpose: _enum([
-		"pool_cosign",
-		"edition_mint",
-		"tip"
-	]).default("pool_cosign")
+	trackId: string().min(1).max(120).optional()
 });
-/** Step 2 of U2A payment: approves the payment server-side via POST /v2/payments/:id/approve. */
+/** Step 2 of U2A payment: retrieves & validates the payment from Pi, persists it, and approves via POST /v2/payments/:id/approve. */
 var approvePiPayment_createServerFn_handler = createServerRpc({
 	id: "ae46df49404c14d843363de5516f9305076eb89646915480f3d90f0be2773fcd",
 	name: "approvePiPayment",
@@ -336,15 +427,36 @@ var approvePiPayment = createServerFn({ method: "POST" }).validator((input) => a
 	const { user } = await exchangePiAccessToken(data.accessToken);
 	await upsertVerifiedUser(user);
 	const apiUrl = resolvePiApiUrl();
+	const remote = await fetchPiPayment(apiUrl, apiKey, data.paymentId);
+	const validated = validateU2APayment(remote, user.uid, data.trackId);
 	const network = resolveNetwork();
 	const sql = await getSql();
-	const editionId = (data.trackId ? await sql`select id from nft_editions where track_id = ${data.trackId} limit 1` : [])[0]?.id ?? null;
+	const editionId = await resolveEditionId(sql, validated.trackId);
 	const metadata = {
 		app: "hype4pi",
-		purpose: data.purpose,
-		trackId: data.trackId ?? null,
+		purpose: validated.purpose,
+		trackId: validated.trackId ?? null,
 		userUid: user.uid
 	};
+	await sql`
+      insert into pi_payments (payment_id, user_uid, edition_id, direction, purpose, amount_pi, memo, metadata, status, network, updated_at)
+      values (${data.paymentId}, ${user.uid}, ${editionId}, ${"U2A"}, ${validated.purpose}, ${validated.amount}, ${remote.memo.slice(0, 100)}, ${JSON.stringify(metadata)}::jsonb, ${"created"}, ${network}, now())
+      on conflict (payment_id) do nothing
+    `;
+	if (remote.status?.developer_approved || remote.status?.developer_completed) {
+		const nextStatus = remote.status.developer_completed ? "completed" : "approved";
+		await sql`
+        update pi_payments
+        set status = case when status = ${"completed"} then status else ${nextStatus} end,
+            updated_at = now()
+        where payment_id = ${data.paymentId} and user_uid = ${user.uid}
+      `;
+		return {
+			ok: true,
+			paymentId: data.paymentId,
+			status: nextStatus
+		};
+	}
 	const res = await fetch(`${apiUrl}/payments/${encodeURIComponent(data.paymentId)}/approve`, {
 		method: "POST",
 		headers: {
@@ -355,11 +467,10 @@ var approvePiPayment = createServerFn({ method: "POST" }).validator((input) => a
 	});
 	if (!res.ok) throw new Error(`Pi Platform API rejected approval (${res.status}).`);
 	await sql`
-      insert into pi_payments (payment_id, user_uid, edition_id, direction, purpose, amount_pi, memo, metadata, status, network, updated_at)
-      values (${data.paymentId}, ${user.uid}, ${editionId}, ${"U2A"}, ${data.purpose}, ${data.amount}, ${data.memo}, ${JSON.stringify(metadata)}::jsonb, ${"approved"}, ${network}, now())
-      on conflict (payment_id) do update
-        set status = ${"approved"},
-            updated_at = now()
+      update pi_payments
+      set status = case when status = ${"completed"} then status else ${"approved"} end,
+          updated_at = now()
+      where payment_id = ${data.paymentId} and user_uid = ${user.uid}
     `;
 	return {
 		ok: true,
@@ -372,7 +483,7 @@ var completePaymentSchema = object({
 	paymentId: string().min(4).max(128).regex(/^[A-Za-z0-9_-]+$/),
 	txid: string().min(8).max(128).regex(/^[A-Za-z0-9]+$/)
 });
-/** Step 3 of U2A payment: completes via POST /v2/payments/:id/complete and updates pool/ledger DB. */
+/** Step 3 of U2A payment: retrieves & validates the payment + txid, calls POST /v2/payments/:id/complete, and fulfills exactly once. */
 var completePiPayment_createServerFn_handler = createServerRpc({
 	id: "7a8433642b2a5359291ff2245282a3e6885b1c57df81eab595f571129436556d",
 	name: "completePiPayment",
@@ -381,54 +492,139 @@ var completePiPayment_createServerFn_handler = createServerRpc({
 var completePiPayment = createServerFn({ method: "POST" }).validator((input) => completePaymentSchema.parse(input)).handler(completePiPayment_createServerFn_handler, async ({ data }) => {
 	const apiKey = requirePiApiKey();
 	const { user } = await exchangePiAccessToken(data.accessToken);
-	const sql = await getSql();
-	const payment = (await sql`
-      select payment_id, user_uid, edition_id, amount_pi::text, purpose, status
-      from pi_payments
-      where payment_id = ${data.paymentId}
-      limit 1
-    `)[0];
-	if (payment && payment.user_uid && payment.user_uid !== user.uid) throw new Error("Payment does not belong to this pioneer.");
 	const apiUrl = resolvePiApiUrl();
-	const res = await fetch(`${apiUrl}/payments/${encodeURIComponent(data.paymentId)}/complete`, {
-		method: "POST",
-		headers: {
-			Authorization: `Key ${apiKey}`,
-			"Content-Type": "application/json",
-			Accept: "application/json"
-		},
-		body: JSON.stringify({ txid: data.txid }),
-		signal: AbortSignal.timeout(1e4)
-	});
-	if (!res.ok) throw new Error(`Pi Platform API rejected completion (${res.status}).`);
+	const remote = await fetchPiPayment(apiUrl, apiKey, data.paymentId);
+	const validated = validateU2APayment(remote, user.uid);
+	if (remote.transaction?.txid && remote.transaction.txid !== data.txid) throw new Error("Transaction ID does not match Pi Platform record.");
+	const verifiedTxid = remote.transaction?.txid ?? data.txid;
+	const sql = await getSql();
+	const editionId = await resolveEditionId(sql, validated.trackId);
+	const network = resolveNetwork();
 	await sql`
-      update pi_payments
-      set status = ${"completed"}, txid = ${data.txid}, updated_at = now()
-      where payment_id = ${data.paymentId}
+      insert into pi_payments (payment_id, user_uid, edition_id, direction, purpose, amount_pi, memo, metadata, status, network, updated_at)
+      values (${data.paymentId}, ${user.uid}, ${editionId}, ${"U2A"}, ${validated.purpose}, ${validated.amount}, ${remote.memo.slice(0, 100)}, ${JSON.stringify({
+		app: "hype4pi",
+		purpose: validated.purpose,
+		trackId: validated.trackId ?? null,
+		userUid: user.uid
+	})}::jsonb, ${"approved"}, ${network}, now())
+      on conflict (payment_id) do nothing
     `;
-	if (payment?.edition_id && payment.status !== "completed") {
-		const amount = Number(payment.amount_pi);
-		if (Number.isFinite(amount) && amount > 0) await sql`
-          update nft_editions
-          set total_pool_pi = total_pool_pi + ${amount}, updated_at = now()
-          where id = ${payment.edition_id}
-        `;
-		await sql`
-        insert into nft_holdings (id, edition_id, owner_uid, share_bps, source, txid)
-        values (${`h-${payment.edition_id}-${user.uid}`}, ${payment.edition_id}, ${user.uid}, ${100}, ${"cosign"}, ${data.txid})
-        on conflict (edition_id, owner_uid) do nothing
-      `;
+	if (!remote.status?.developer_completed) {
+		const res = await fetch(`${apiUrl}/payments/${encodeURIComponent(data.paymentId)}/complete`, {
+			method: "POST",
+			headers: {
+				Authorization: `Key ${apiKey}`,
+				"Content-Type": "application/json",
+				Accept: "application/json"
+			},
+			body: JSON.stringify({ txid: verifiedTxid }),
+			signal: AbortSignal.timeout(1e4)
+		});
+		if (!res.ok) throw new Error(`Pi Platform API rejected completion (${res.status}).`);
 	}
-	await sql`
-      insert into pi_ledger_events (id, actor_uid, edition_id, kind, title, detail, ref_id)
-      values (${`ev-${data.paymentId}-done`}, ${user.uid}, ${payment?.edition_id ?? null}, ${"payment"}, ${"Pi payment completed"}, ${`Confirmed tx ${data.txid.slice(0, 12)}…`}, ${data.paymentId})
-      on conflict (id) do nothing
-    `;
+	await fulfillVerifiedPaymentOnce(sql, data.paymentId, user.uid, verifiedTxid);
 	return {
 		ok: true,
 		paymentId: data.paymentId,
-		txid: data.txid,
+		txid: verifiedTxid,
 		status: "completed"
+	};
+});
+var incompletePaymentSchema = object({
+	accessToken: string().min(10).max(4096),
+	paymentId: string().min(4).max(128).regex(/^[A-Za-z0-9_-]+$/)
+});
+/** Resumes an incomplete U2A payment reported by Pi.authenticate using authoritative Pi Platform state. */
+var resumeIncompletePiPayment_createServerFn_handler = createServerRpc({
+	id: "1d978f5d853c72759270bb5b3b39b0e0458daae44b6ad2dac945c59501fb8c2e",
+	name: "resumeIncompletePiPayment",
+	filename: "src/lib/pi-server.ts"
+}, (opts) => resumeIncompletePiPayment.__executeServer(opts));
+var resumeIncompletePiPayment = createServerFn({ method: "POST" }).validator((input) => incompletePaymentSchema.parse(input)).handler(resumeIncompletePiPayment_createServerFn_handler, async ({ data }) => {
+	const apiKey = requirePiApiKey();
+	const { user } = await exchangePiAccessToken(data.accessToken);
+	await upsertVerifiedUser(user);
+	const apiUrl = resolvePiApiUrl();
+	const remote = await fetchPiPayment(apiUrl, apiKey, data.paymentId);
+	const validated = validateU2APayment(remote, user.uid);
+	const sql = await getSql();
+	const editionId = await resolveEditionId(sql, validated.trackId);
+	const network = resolveNetwork();
+	await sql`
+      insert into pi_payments (payment_id, user_uid, edition_id, direction, purpose, amount_pi, memo, metadata, status, network, updated_at)
+      values (${data.paymentId}, ${user.uid}, ${editionId}, ${"U2A"}, ${validated.purpose}, ${validated.amount}, ${remote.memo.slice(0, 100)}, ${JSON.stringify({
+		app: "hype4pi",
+		purpose: validated.purpose,
+		trackId: validated.trackId ?? null,
+		userUid: user.uid
+	})}::jsonb, ${"created"}, ${network}, now())
+      on conflict (payment_id) do nothing
+    `;
+	if (remote.status?.cancelled || remote.status?.user_cancelled) {
+		await sql`
+        update pi_payments set status = ${"cancelled"}, updated_at = now()
+        where payment_id = ${data.paymentId} and user_uid = ${user.uid} and status <> ${"completed"}
+      `;
+		return {
+			ok: true,
+			paymentId: data.paymentId,
+			action: "cancelled"
+		};
+	}
+	if (remote.status?.developer_completed && remote.transaction?.txid) {
+		await fulfillVerifiedPaymentOnce(sql, data.paymentId, user.uid, remote.transaction.txid);
+		return {
+			ok: true,
+			paymentId: data.paymentId,
+			action: "completed",
+			txid: remote.transaction.txid
+		};
+	}
+	if (!remote.status?.developer_approved) {
+		const approveRes = await fetch(`${apiUrl}/payments/${encodeURIComponent(data.paymentId)}/approve`, {
+			method: "POST",
+			headers: {
+				Authorization: `Key ${apiKey}`,
+				Accept: "application/json"
+			},
+			signal: AbortSignal.timeout(1e4)
+		});
+		if (!approveRes.ok) throw new Error(`Could not approve incomplete payment (${approveRes.status}).`);
+		await sql`
+        update pi_payments set status = ${"approved"}, updated_at = now()
+        where payment_id = ${data.paymentId} and user_uid = ${user.uid} and status <> ${"completed"}
+      `;
+		if (!remote.transaction?.txid) return {
+			ok: true,
+			paymentId: data.paymentId,
+			action: "approved"
+		};
+	}
+	if (remote.transaction?.txid) {
+		const completeRes = await fetch(`${apiUrl}/payments/${encodeURIComponent(data.paymentId)}/complete`, {
+			method: "POST",
+			headers: {
+				Authorization: `Key ${apiKey}`,
+				"Content-Type": "application/json",
+				Accept: "application/json"
+			},
+			body: JSON.stringify({ txid: remote.transaction.txid }),
+			signal: AbortSignal.timeout(1e4)
+		});
+		if (!completeRes.ok) throw new Error(`Could not complete incomplete payment (${completeRes.status}).`);
+		await fulfillVerifiedPaymentOnce(sql, data.paymentId, user.uid, remote.transaction.txid);
+		return {
+			ok: true,
+			paymentId: data.paymentId,
+			action: "completed",
+			txid: remote.transaction.txid
+		};
+	}
+	return {
+		ok: true,
+		paymentId: data.paymentId,
+		action: "pending"
 	};
 });
 var cancelPaymentSchema = object({
@@ -462,7 +658,7 @@ var cancelPiPayment = createServerFn({ method: "POST" }).validator((input) => ca
 	await sql`
       update pi_payments
       set status = ${"cancelled"}, updated_at = now()
-      where payment_id = ${data.paymentId}
+      where payment_id = ${data.paymentId} and user_uid = ${user.uid} and status <> ${"completed"}
     `;
 	return {
 		ok: true,
@@ -511,4 +707,4 @@ var getWalletOverview = createServerFn({ method: "POST" }).validator((input) => 
 		payments
 	};
 });
-export { approvePiPayment_createServerFn_handler, cancelPiPayment_createServerFn_handler, completePiPayment_createServerFn_handler, getPiServerStatus_createServerFn_handler, getWalletOverview_createServerFn_handler, verifyPiSession_createServerFn_handler };
+export { approvePiPayment_createServerFn_handler, cancelPiPayment_createServerFn_handler, completePiPayment_createServerFn_handler, getPiServerStatus_createServerFn_handler, getWalletOverview_createServerFn_handler, resumeIncompletePiPayment_createServerFn_handler, verifyPiSession_createServerFn_handler };

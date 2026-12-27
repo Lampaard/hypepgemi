@@ -1,5 +1,5 @@
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { CSSProperties } from 'react';
 import { Renderer, Program, Mesh, Triangle, Texture } from 'ogl';
 
@@ -678,6 +678,7 @@ const ElectricLogo = ({
   const containerRef = useRef<HTMLDivElement>(null);
   const settingsRef = useRef<Settings | null>(null);
   const shapeRef = useRef<Shape | null>(null);
+  const [fallback, setFallback] = useState(false);
 
   useEffect(() => {
     settingsRef.current = {
@@ -728,96 +729,118 @@ const ElectricLogo = ({
     const container = containerRef.current;
     if (!container) return undefined;
 
-    const renderer = new Renderer({
-      dpr: Math.min(window.devicePixelRatio || 1, 2),
-      alpha: true,
-      premultipliedAlpha: true,
-      antialias: false
-    });
-    const gl = renderer.gl;
-    const gl2 = gl as WebGL2RenderingContext;
-    if (!renderer.isWebgl2) {
-      gl.getExtension('WEBGL_lose_context')?.loseContext();
-      return undefined;
-    }
-    gl.clearColor(0, 0, 0, 0);
-    const canvas = gl.canvas;
-    canvas.style.display = 'block';
-    canvas.style.width = '100%';
-    canvas.style.height = '100%';
-    container.appendChild(canvas);
-
-    const makeSlot = (): Slot => ({
-      shape: null,
-      field: new Texture(gl, {
-        image: new Float32Array([1000]),
-        width: 1,
-        height: 1,
-        internalFormat: gl2.R16F,
-        format: gl2.RED,
-        type: gl.FLOAT,
-        minFilter: gl.LINEAR,
-        magFilter: gl.LINEAR,
-        generateMipmaps: false,
-        flipY: false,
-        unpackAlignment: 1
-      }),
-      glow: new Texture(gl, {
-        image: new Float32Array([0, 0]),
-        width: 1,
-        height: 1,
-        internalFormat: gl2.RG16F,
-        format: gl2.RG,
-        type: gl.FLOAT,
-        minFilter: gl.LINEAR,
-        magFilter: gl.LINEAR,
-        generateMipmaps: false,
-        flipY: false,
-        unpackAlignment: 1
-      })
-    });
-    const slots = [makeSlot(), makeSlot()];
+    let renderer: Renderer;
+    let gl: Renderer['gl'];
+    let gl2: WebGL2RenderingContext;
+    let canvas: HTMLCanvasElement;
+    let slots: Slot[];
+    let mesh: Mesh;
 
     const arcEnds = Array.from({ length: ARCS * 4 }, () => 0);
     const arcShape = Array.from({ length: ARCS * 4 }, () => 0);
     const pulseData = Array.from({ length: PULSES * 4 }, () => 0);
-    const uniforms = {
-      tFieldFrom: { value: slots[1].field },
-      tGlowFrom: { value: slots[1].glow },
-      tFieldTo: { value: slots[0].field },
-      tGlowTo: { value: slots[0].glow },
-      uMapFrom: { value: [0, 0, 1, 0] },
-      uSizeFrom: { value: [1, 1, 1, 1] },
-      uMapTo: { value: [0, 0, 1, 0] },
-      uSizeTo: { value: [1, 1, 1, 1] },
-      uMorph: { value: 1 },
-      uResolution: { value: [1, 1] },
-      uUnit: { value: 1 },
-      uTime: { value: 0 },
-      uPresence: { value: 0 },
-      uHover: { value: [0, 0, 0] },
-      uHoverRadius: { value: 120 },
-      uPulses: { value: pulseData },
-      uPulseBoost: { value: 0 },
-      uFlash: { value: 0 },
-      uColor: { value: [1, 1, 1] },
-      uGlowColor: { value: [0.43, 0.48, 1] },
-      uIntensity: { value: 1 },
-      uGlow: { value: 1 },
-      uThickness: { value: 1.8 },
-      uStrands: { value: 3 },
-      uBend: { value: 1 },
-      uCrackle: { value: 1 },
-      uFlicker: { value: 0.4 },
-      uFill: { value: 0.5 },
-      uInk: { value: 0 },
-      uArcEnds: { value: arcEnds },
-      uArcShape: { value: arcShape }
+    let uniforms: Record<string, { value: unknown }>;
+
+    try {
+      renderer = new Renderer({
+        dpr: Math.min(window.devicePixelRatio || 1, 2),
+        alpha: true,
+        premultipliedAlpha: true,
+        antialias: false
+      });
+      gl = renderer.gl;
+      gl2 = gl as WebGL2RenderingContext;
+      if (!gl || !renderer.isWebgl2) {
+        gl?.getExtension('WEBGL_lose_context')?.loseContext();
+        setFallback(true);
+        return undefined;
+      }
+      gl.clearColor(0, 0, 0, 0);
+      canvas = gl.canvas as HTMLCanvasElement;
+      canvas.style.display = 'block';
+      canvas.style.width = '100%';
+      canvas.style.height = '100%';
+      container.appendChild(canvas);
+
+      const makeSlot = (): Slot => ({
+        shape: null,
+        field: new Texture(gl, {
+          image: new Float32Array([1000]),
+          width: 1,
+          height: 1,
+          internalFormat: gl2.R16F,
+          format: gl2.RED,
+          type: gl.FLOAT,
+          minFilter: gl.LINEAR,
+          magFilter: gl.LINEAR,
+          generateMipmaps: false,
+          flipY: false,
+          unpackAlignment: 1
+        }),
+        glow: new Texture(gl, {
+          image: new Float32Array([0, 0]),
+          width: 1,
+          height: 1,
+          internalFormat: gl2.RG16F,
+          format: gl2.RG,
+          type: gl.FLOAT,
+          minFilter: gl.LINEAR,
+          magFilter: gl.LINEAR,
+          generateMipmaps: false,
+          flipY: false,
+          unpackAlignment: 1
+        })
+      });
+      slots = [makeSlot(), makeSlot()];
+
+      uniforms = {
+        tFieldFrom: { value: slots[1].field },
+        tGlowFrom: { value: slots[1].glow },
+        tFieldTo: { value: slots[0].field },
+        tGlowTo: { value: slots[0].glow },
+        uMapFrom: { value: [0, 0, 1, 0] },
+        uSizeFrom: { value: [1, 1, 1, 1] },
+        uMapTo: { value: [0, 0, 1, 0] },
+        uSizeTo: { value: [1, 1, 1, 1] },
+        uMorph: { value: 1 },
+        uResolution: { value: [1, 1] },
+        uUnit: { value: 1 },
+        uTime: { value: 0 },
+        uPresence: { value: 0 },
+        uHover: { value: [0, 0, 0] },
+        uHoverRadius: { value: 120 },
+        uPulses: { value: pulseData },
+        uPulseBoost: { value: 0 },
+        uFlash: { value: 0 },
+        uColor: { value: [1, 1, 1] },
+        uGlowColor: { value: [0.43, 0.48, 1] },
+        uIntensity: { value: 1 },
+        uGlow: { value: 1 },
+        uThickness: { value: 1.8 },
+        uStrands: { value: 3 },
+        uBend: { value: 1 },
+        uCrackle: { value: 1 },
+        uFlicker: { value: 0.4 },
+        uFill: { value: 0.5 },
+        uInk: { value: 0 },
+        uArcEnds: { value: arcEnds },
+        uArcShape: { value: arcShape }
+      };
+      mesh = new Mesh(gl, {
+        geometry: new Triangle(gl),
+        program: new Program(gl, { vertex, fragment, uniforms, depthTest: false, depthWrite: false })
+      });
+    } catch {
+      setFallback(true);
+      return undefined;
+    }
+
+    const onContextLost = (event: Event) => {
+      event.preventDefault();
+      visible = false;
+      setFallback(true);
     };
-    const mesh = new Mesh(gl, {
-      geometry: new Triangle(gl),
-      program: new Program(gl, { vertex, fragment, uniforms, depthTest: false, depthWrite: false })
-    });
+    canvas.addEventListener('webglcontextlost', onContextLost, false);
 
     const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
     const pointer = { x: 0, y: 0, over: false };
@@ -1029,7 +1052,13 @@ const ElectricLogo = ({
         ink += ((s.theme === 'light' ? 1 : 0) - ink) * (1 - Math.exp(-dt / 0.25));
         uniforms.uFill.value = s.fill;
         uniforms.uInk.value = ink;
-        renderer.render({ scene: mesh });
+        try {
+          renderer.render({ scene: mesh });
+        } catch {
+          visible = false;
+          setFallback(true);
+          return;
+        }
         s.onRender?.(canvas);
       }
 
@@ -1083,13 +1112,22 @@ const ElectricLogo = ({
       container.removeEventListener('pointerdown', onDown);
       container.removeEventListener('pointerleave', onLeave);
       container.removeEventListener('pointercancel', onLeave);
+      canvas.removeEventListener('webglcontextlost', onContextLost, false);
       gl.getExtension('WEBGL_lose_context')?.loseContext();
       if (canvas.parentNode) canvas.parentNode.removeChild(canvas);
     };
   }, []);
 
   return (
-    <div ref={containerRef} className={`relative w-full h-full overflow-hidden ${className}`.trim()} style={style} />
+    <div ref={containerRef} className={`relative w-full h-full overflow-hidden ${className}`.trim()} style={style}>
+      {fallback ? (
+        <img
+          src={src || BOLT}
+          alt=""
+          className="pointer-events-none size-full object-contain p-[12%] opacity-95 drop-shadow-[0_0_16px_rgba(94,238,255,0.55)]"
+        />
+      ) : null}
+    </div>
   );
 };
 

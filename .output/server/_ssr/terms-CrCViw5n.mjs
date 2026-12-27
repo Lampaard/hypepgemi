@@ -1,6 +1,6 @@
 import { p as require_jsx_runtime, s as Link } from "../_libs/@tanstack/react-router+[...].mjs";
-import { i as PageEnter, r as GlitchTitle, t as CosmosField } from "./motion-DfLuUelT.mjs";
-// node_modules/.nitro/vite/services/ssr/assets/terms-XBcEVzlB.js
+import { i as PageEnter, r as GlitchTitle, t as CosmosField } from "./motion-D_s1VEVq.mjs";
+// node_modules/.nitro/vite/services/ssr/assets/terms-CrCViw5n.js
 var import_jsx_runtime = require_jsx_runtime();
 function TermsPage() {
 	return /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ import_jsx_runtime.jsx(CosmosField, {}), /* @__PURE__ */ import_jsx_runtime.jsx("main", {
@@ -30,8 +30,8 @@ function TermsPage() {
 							className: "font-display text-lg font-bold",
 							children: "The YouTube link is the submission"
 						}),
-						/* @__PURE__ */ import_jsx_runtime.jsx("p", { children: "You provide one thing: a YouTube URL. That video is the only stream. Hype4Pi does not host the audio or the picture. Title, channel, cover, description, lyric lines and the PiOS notice are read from the video page." }),
-						/* @__PURE__ */ import_jsx_runtime.jsx("p", { children: "If the description has no lyric sheet, the lyric panel says so. If it has no PiOS section, the notice says so. We do not invent either." })
+						/* @__PURE__ */ import_jsx_runtime.jsx("p", { children: "You provide one thing: a YouTube URL. That video is the only stream. Hype4Pi does not host the audio or the picture. Title, channel, cover, description and lyric lines are read from the video page." }),
+						/* @__PURE__ */ import_jsx_runtime.jsx("p", { children: "If the description has no lyric sheet, the lyric panel says so. We do not invent lyrics." })
 					]
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsxs("section", {
@@ -50,9 +50,9 @@ function TermsPage() {
 					children: [
 						/* @__PURE__ */ import_jsx_runtime.jsx("h2", {
 							className: "font-display text-lg font-bold",
-							children: "Pi, PiOS, and payments"
+							children: "Pi and payments"
 						}),
-						/* @__PURE__ */ import_jsx_runtime.jsx("p", { children: "Pi, Pi Network and the Pi logo are trademarks of the Pi Community Company. Hype4Pi is an unofficial music ring. A PiOS notice on a video is that uploader’s text, shown as they wrote it, including any link to the community PiOS repository. It is not an endorsement by Pi Network." }),
+						/* @__PURE__ */ import_jsx_runtime.jsx("p", { children: "Pi, Pi Network and the Pi logo are trademarks of the Pi Community Company. Hype4Pi is an unofficial music ring and is not endorsed by Pi Network." }),
 						/* @__PURE__ */ import_jsx_runtime.jsx("p", { children: "In this browser the session is a sandbox. “Co-sign 1 π” writes a ledger note. It does not call Pi.createPayment, because an unfinished payment can lock a wallet until a server approves and completes it. A real payment needs the Pi SDK inside Pi Browser and a server that calls the approve and complete endpoints with the app API key." }),
 						/* @__PURE__ */ import_jsx_runtime.jsx("p", { children: "Pool sends are described as a 3-of-5 multi-sig: Artist, Treasury, Council, Auditor, Reserve. Those are roles, not live Stellar addresses." })
 					]

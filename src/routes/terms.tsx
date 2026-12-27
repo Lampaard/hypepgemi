@@ -24,10 +24,10 @@ function TermsPage() {
           <section className="glass space-y-3 rounded-card p-4 text-sm leading-relaxed">
             <h2 className="font-display text-lg font-bold">The YouTube link is the submission</h2>
             <p>
-              You provide one thing: a YouTube URL. That video is the only stream. Hype4Pi does not host the audio or the picture. Title, channel, cover, description, lyric lines and the PiOS notice are read from the video page.
+              You provide one thing: a YouTube URL. That video is the only stream. Hype4Pi does not host the audio or the picture. Title, channel, cover, description and lyric lines are read from the video page.
             </p>
             <p>
-              If the description has no lyric sheet, the lyric panel says so. If it has no PiOS section, the notice says so. We do not invent either.
+              If the description has no lyric sheet, the lyric panel says so. We do not invent lyrics.
             </p>
           </section>
 
@@ -42,9 +42,9 @@ function TermsPage() {
           </section>
 
           <section className="glass space-y-3 rounded-card p-4 text-sm leading-relaxed">
-            <h2 className="font-display text-lg font-bold">Pi, PiOS, and payments</h2>
+            <h2 className="font-display text-lg font-bold">Pi and payments</h2>
             <p>
-              Pi, Pi Network and the Pi logo are trademarks of the Pi Community Company. Hype4Pi is an unofficial music ring. A PiOS notice on a video is that uploader’s text, shown as they wrote it, including any link to the community PiOS repository. It is not an endorsement by Pi Network.
+              Pi, Pi Network and the Pi logo are trademarks of the Pi Community Company. Hype4Pi is an unofficial music ring and is not endorsed by Pi Network.
             </p>
             <p>
               In this browser the session is a sandbox. “Co-sign 1 π” writes a ledger note. It does not call Pi.createPayment, because an unfinished payment can lock a wallet until a server approves and completes it. A real payment needs the Pi SDK inside Pi Browser and a server that calls the approve and complete endpoints with the app API key.

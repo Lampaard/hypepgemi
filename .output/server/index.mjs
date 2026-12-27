@@ -10,82 +10,82 @@ var headers = ((m) => function headersRouteRule(event) {
 });
 // #nitro/virtual/public-assets-data
 var public_assets_data_default = {
+	"/favicon.svg": {
+		"type": "image/svg+xml",
+		"etag": "\"191-iYTdYmB5n4FHHwp6sYG2Dc0u424\"",
+		"mtime": "2026-12-27T19:17:27.211Z",
+		"size": 401,
+		"path": "../public/favicon.svg"
+	},
 	"/pi-mark.svg": {
 		"type": "image/svg+xml",
 		"etag": "\"122-PFLZUHC/g5ubKe3oziRsQTFjCC4\"",
-		"mtime": "2026-12-27T14:50:54.493Z",
+		"mtime": "2026-12-27T19:17:27.211Z",
 		"size": 290,
 		"path": "../public/pi-mark.svg"
-	},
-	"/pi-app-validation.txt": {
-		"type": "text/plain; charset=utf-8",
-		"etag": "\"2d-sSzhRXtIezUaYvFpn5g7UFaP5Bo\"",
-		"mtime": "2026-12-27T14:50:54.493Z",
-		"size": 45,
-		"path": "../public/pi-app-validation.txt"
 	},
 	"/pi-note-mark.svg": {
 		"type": "image/svg+xml",
 		"etag": "\"25e-51HqmQLAWjy9BhBYYHjyr/AztDs\"",
-		"mtime": "2026-12-27T14:50:54.493Z",
+		"mtime": "2026-12-27T19:17:27.211Z",
 		"size": 606,
 		"path": "../public/pi-note-mark.svg"
 	},
-	"/favicon.svg": {
-		"type": "image/svg+xml",
-		"etag": "\"191-iYTdYmB5n4FHHwp6sYG2Dc0u424\"",
-		"mtime": "2026-12-27T14:50:54.493Z",
-		"size": 401,
-		"path": "../public/favicon.svg"
+	"/pi-app-validation.txt": {
+		"type": "text/plain; charset=utf-8",
+		"etag": "\"2c-tob5/72Hknhsbtm/SNbeFIToHPE\"",
+		"mtime": "2026-12-27T19:17:27.211Z",
+		"size": 44,
+		"path": "../public/pi-app-validation.txt"
 	},
 	"/__grok/icon-180.png": {
 		"type": "image/png",
 		"etag": "\"834-Xk8vfS0DTFn7ggtkfEduWTcNWGE\"",
-		"mtime": "2026-12-27T14:50:54.492Z",
+		"mtime": "2026-12-27T19:17:27.211Z",
 		"size": 2100,
 		"path": "../public/__grok/icon-180.png"
 	},
-	"/assets/index-BQwSp_cG.js": {
+	"/assets/motion-7dQ7kx5j.js": {
 		"type": "text/javascript; charset=utf-8",
-		"etag": "\"6a9e6-rr0o+4bJ/0jj+ldbgxCF6iRuNkk\"",
-		"mtime": "2026-12-27T14:50:53.725Z",
-		"size": 436710,
-		"path": "../public/assets/index-BQwSp_cG.js"
+		"etag": "\"64034-hIaiSJcpMCFVIpqrwQxAM4BeY30\"",
+		"mtime": "2026-12-27T19:17:26.291Z",
+		"size": 409652,
+		"path": "../public/assets/motion-7dQ7kx5j.js"
 	},
-	"/assets/routes-Bm1gLd6L.js": {
+	"/assets/terms-6PMTY_E_.js": {
 		"type": "text/javascript; charset=utf-8",
-		"etag": "\"1e36f-7JiIM/pBxva6Hzo/TSvCtYpSj2g\"",
-		"mtime": "2026-12-27T14:50:53.725Z",
-		"size": 123759,
-		"path": "../public/assets/routes-Bm1gLd6L.js"
+		"etag": "\"ddd-3nOiiWjr3NPMj53maZuBoajkwdQ\"",
+		"mtime": "2026-12-27T19:17:26.291Z",
+		"size": 3549,
+		"path": "../public/assets/terms-6PMTY_E_.js"
 	},
-	"/assets/motion-CkoqzuwU.js": {
+	"/assets/aistudio/Paste_December_27__2026_-_8_55PM_4242dac7": {
+		"type": "text/plain; charset=utf-8",
+		"etag": "\"7230-cmLgA6SXcs6tMr/p52Yj+ehvNZc\"",
+		"mtime": "2026-12-27T19:17:27.211Z",
+		"size": 29232,
+		"path": "../public/assets/aistudio/Paste_December_27__2026_-_8_55PM_4242dac7"
+	},
+	"/assets/index-BVRc-e1h.js": {
 		"type": "text/javascript; charset=utf-8",
-		"etag": "\"6fcbe-OchQ80S2k4e3my9mFQ0yZHcWiuc\"",
-		"mtime": "2026-12-27T14:50:53.725Z",
-		"size": 457918,
-		"path": "../public/assets/motion-CkoqzuwU.js"
+		"etag": "\"6bde5-zVlp6YhbfW7H8czq4F+dPFNALWc\"",
+		"mtime": "2026-12-27T19:17:26.288Z",
+		"size": 441829,
+		"path": "../public/assets/index-BVRc-e1h.js"
 	},
-	"/assets/styles-CWCs-hBd.css": {
+	"/assets/routes-BRuG5_eo.js": {
+		"type": "text/javascript; charset=utf-8",
+		"etag": "\"303a0-f6szBYSgSknTyvXmMePV2a2ToJs\"",
+		"mtime": "2026-12-27T19:17:26.289Z",
+		"size": 197536,
+		"path": "../public/assets/routes-BRuG5_eo.js"
+	},
+	"/assets/styles-CJd3bqPM.css": {
 		"type": "text/css; charset=utf-8",
-		"etag": "\"10780-ZmAxonN60Z7xyLGwLEWhpP51KzQ\"",
-		"mtime": "2026-12-27T14:50:53.725Z",
-		"size": 67456,
-		"path": "../public/assets/styles-CWCs-hBd.css"
-	},
-	"/assets/terms-CwIoCZsm.js": {
-		"type": "text/javascript; charset=utf-8",
-		"etag": "\"ea1-JmQxakJ9KrNtOL59kDUj825p8fw\"",
-		"mtime": "2026-12-27T14:50:53.725Z",
-		"size": 3745,
-		"path": "../public/assets/terms-CwIoCZsm.js"
-	},
-	"/assets/aistudio/generated_video_82ff852f.mp4": {
-		"type": "video/mp4",
-		"etag": "\"2bac01-OgZHNYNe6cVQUvtgYqtTtkCNqPE\"",
-		"mtime": "2026-12-27T14:50:54.494Z",
-		"size": 2862081,
-		"path": "../public/assets/aistudio/generated_video_82ff852f.mp4"
+		"etag": "\"125de-Z+VxxR8e+31/mn17ZnpzLMfDdZQ\"",
+		"mtime": "2026-12-27T19:17:26.289Z",
+		"size": 75230,
+		"path": "../public/assets/styles-CJd3bqPM.css"
 	}
 };
 // #nitro/virtual/public-assets-node
@@ -540,6 +540,19 @@ function createHeadInjector(ctx = {}) {
 function requestHost(event) {
 	return event.req.headers.get("x-forwarded-host") ?? event.req.headers.get("host") ?? event.url.host;
 }
+var PI_CSP = [
+	"default-src 'self'",
+	"script-src 'self' 'unsafe-inline' https://sdk.minepi.com https://grok.com https://www.youtube.com https://s.ytimg.com",
+	"style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+	"font-src 'self' https://fonts.gstatic.com data:",
+	"img-src 'self' data: blob: https://i.ytimg.com https://yt3.ggpht.com https://og.grok.me https://sdk.minepi.com https://socialchain.app",
+	"media-src 'self' blob: data:",
+	"frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://*.minepi.com https://*.pinet.com",
+	"connect-src 'self' https://socialchain.app https://sdk.minepi.com https://www.youtube.com",
+	"object-src 'none'",
+	"base-uri 'self'",
+	"frame-ancestors 'self' https://*.pinet.com https://*.minepi.com https://ai.studio https://*.aistudio.google.com https://*.googleusercontent.com https://*.grok.com https://*.grok-sandbox.com"
+].join("; ");
 function injectHeadStreaming(response, host) {
 	const injector = createHeadInjector({
 		host,
@@ -555,6 +568,8 @@ function injectHeadStreaming(response, host) {
 	}));
 	const headers = new Headers(response.headers);
 	headers.delete("content-length");
+	headers.delete("x-frame-options");
+	headers.set("content-security-policy", PI_CSP);
 	return new Response(transformed, {
 		status: response.status,
 		statusText: response.statusText,
@@ -587,6 +602,23 @@ async function grokPwaMiddleware(event, next) {
 // #nitro/virtual/routing
 var findRouteRules = /* @__PURE__ */ (() => {
 	const $0 = [{
+		name: "cors",
+		route: "/pi-app-validation.txt",
+		options: true
+	}, {
+		name: "headers",
+		route: "/pi-app-validation.txt",
+		handler: headers,
+		options: {
+			"access-control-allow-origin": "*",
+			"access-control-allow-methods": "GET, HEAD, OPTIONS",
+			"access-control-allow-headers": "*",
+			"access-control-max-age": "0",
+			"cache-control": "no-cache",
+			"content-type": "text/plain; charset=utf-8",
+			"x-content-type-options": "nosniff"
+		}
+	}], $1 = [{
 		name: "headers",
 		route: "/assets/**",
 		handler: headers,
@@ -595,10 +627,11 @@ var findRouteRules = /* @__PURE__ */ (() => {
 	return (m, p) => {
 		let r = [];
 		if (p.charCodeAt(p.length - 1) === 47) p = p.slice(0, -1) || "/";
+		if (p === "/pi-app-validation.txt") r.unshift({ data: $0 });
 		let s = p.split("/");
 		if (s.length > 1) {
 			if (s[1] === "assets") r.unshift({
-				data: $0,
+				data: $1,
 				params: { "_": s.slice(2).join("/") }
 			});
 		}

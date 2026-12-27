@@ -14,7 +14,7 @@ import {
 import { PI_DB_TABLES, PI_DEFAULTS, PI_ENV_TABLE } from "@/lib/pi-config";
 import { getPiServerStatus, type PiServerStatus } from "@/lib/pi-server";
 import { useHype } from "@/lib/hype-store";
-import { GlitchTitle, PageEnter, StrandOrb } from "./motion";
+import { GlitchTitle, PageEnter } from "./motion";
 
 export function ChainView() {
   const { profile, tokens, pioneer, registerShare, redeemCode, setSandboxName, piError, connecting, connectPi, incomplete, minted, stats } =
@@ -62,12 +62,9 @@ export function ChainView() {
 
   return (
     <PageEnter className="space-y-5">
-      <header className="flex items-center gap-3">
-        <StrandOrb />
-        <div className="min-w-0">
-          <GlitchTitle text="Chain" />
-          <p className="text-sm text-muted">How a song becomes an edition, and where the π actually sits.</p>
-        </div>
+      <header className="min-w-0">
+        <GlitchTitle text="Chain" />
+        <p className="text-sm text-muted">How a song becomes an edition, and where the π actually sits.</p>
       </header>
 
       <section className="rounded-card bg-surface p-5">
@@ -183,7 +180,7 @@ export function ChainView() {
         <p className="text-sm text-muted">
           {pioneer.mode === "pi"
             ? `Signed in with Pi as @${pioneer.username}. Verified server-side via App Studio login exchange.`
-            : `Sandbox pioneer. Inside Pi Browser, Connect calls Pi.init({ version: "2.0" }), Pi.authenticate(["username"]), and verifies the token via App Studio.`}
+            : `Sandbox pioneer. Inside Pi Browser, Connect calls Pi.init({ version: "2.0" }), Pi.authenticate(["username", "payments"]), and verifies the token via App Studio.`}
         </p>
         {pioneer.mode === "sandbox" && (
           <form

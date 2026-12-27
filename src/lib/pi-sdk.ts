@@ -15,7 +15,13 @@
  */
 
 import { PI_DEFAULTS, type PiScope } from "@/lib/pi-config";
-import { approvePiPayment, cancelPiPayment, completePiPayment, verifyPiSession } from "@/lib/pi-server";
+import {
+  approvePiPayment,
+  cancelPiPayment,
+  completePiPayment,
+  resumeIncompletePiPayment,
+  verifyPiSession,
+} from "@/lib/pi-server";
 
 export const PI_SDK_URL = PI_DEFAULTS.sdkUrl;
 
@@ -108,15 +114,19 @@ async function ensurePiInit(): Promise<PiGlobal> {
 }
 
 /**
- * Authenticates the Pioneer using Pi.authenticate(["username"], onIncompletePaymentFound),
+ * Authenticates the Pioneer using Pi.authenticate(["username", "payments"], onIncompletePaymentFound),
  * ignores browser-supplied uid/username, and exchanges accessToken on the server via App Studio.
- * Returns only the App Studio-verified identity plus in-memory tokens.
+ * Returns only the App Studio-verified identity plus any incomplete payments to resume on the server.
  */
 export async function authenticatePioneer(
   onIncompletePaymentFound: (payment: PiPaymentDTO) => void,
-): Promise<{ pioneer: Pioneer; accessToken: string; sessionToken: string }> {
+): Promise<{ pioneer: Pioneer; accessToken: string; sessionToken: string; incompletePayments: PiPaymentDTO[] }> {
   const Pi = await ensurePiInit();
-  const auth = await Pi.authenticate(["username"], onIncompletePaymentFound);
+  const incompletePayments: PiPaymentDTO[] = [];
+  const auth = await Pi.authenticate(["username", "payments"], (payment) => {
+    incompletePayments.push(payment);
+    onIncompletePaymentFound(payment);
+  });
   const accessToken = auth.accessToken;
 
   // Exchange accessToken server-side with App Studio (one exchange per sign-in).
@@ -133,7 +143,15 @@ export async function authenticatePioneer(
     },
     accessToken,
     sessionToken: verified.sessionToken,
+    incompletePayments,
   };
+}
+
+/** Resumes an incomplete payment discovered during Pi.authenticate through the authoritative backend. */
+export async function resumeIncompletePayment(paymentId: string, accessToken: string) {
+  return resumeIncompletePiPayment({
+    data: { accessToken, paymentId },
+  });
 }
 
 export interface PaymentIntent {
@@ -186,10 +204,7 @@ export async function submitPiPayment(
             data: {
               accessToken,
               paymentId,
-              amount: intent.amount,
-              memo: intent.memo,
               trackId: intent.metadata.trackId,
-              purpose: intent.metadata.purpose,
             },
           });
         } catch (err) {

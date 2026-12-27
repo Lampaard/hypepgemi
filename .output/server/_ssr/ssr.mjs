@@ -824,7 +824,7 @@ function getSerovalPlugins(routerPlugins) {
 * the dev styles URL for route-scoped CSS collection.
 */
 async function getStartManifest(matchedRoutes) {
-	const { tsrStartManifest } = await import("../_tanstack-start-manifest_v-ATGj4pg4.mjs");
+	const { tsrStartManifest } = await import("../_tanstack-start-manifest_v-Dv-3PXnV.mjs");
 	const startManifest = tsrStartManifest();
 	let routes = startManifest.routes;
 	routes[rootRouteId];
@@ -846,31 +846,35 @@ async function getStartManifest(matchedRoutes) {
 var manifest = {
 	"0fbdddb7e039c504b1f86b492bb7d0ef1d74014d736a5e88b894cb6483a65017": {
 		functionName: "getWalletOverview_createServerFn_handler",
-		importer: () => import("./pi-server-CxnVaUBN.mjs")
+		importer: () => import("./pi-server-D9cbBJEN.mjs")
+	},
+	"1d978f5d853c72759270bb5b3b39b0e0458daae44b6ad2dac945c59501fb8c2e": {
+		functionName: "resumeIncompletePiPayment_createServerFn_handler",
+		importer: () => import("./pi-server-D9cbBJEN.mjs")
 	},
 	"23f313a9ac6c69d5007ed55651c3c0e11ebedf5bfb13864bf3eb8627c36711dd": {
 		functionName: "verifyPiSession_createServerFn_handler",
-		importer: () => import("./pi-server-CxnVaUBN.mjs")
+		importer: () => import("./pi-server-D9cbBJEN.mjs")
 	},
 	"302cecb9d9168425f85a10cc7b5d1cce2c24a7916e950d513d10f650a21bd374": {
 		functionName: "cancelPiPayment_createServerFn_handler",
-		importer: () => import("./pi-server-CxnVaUBN.mjs")
+		importer: () => import("./pi-server-D9cbBJEN.mjs")
 	},
 	"7a8433642b2a5359291ff2245282a3e6885b1c57df81eab595f571129436556d": {
 		functionName: "completePiPayment_createServerFn_handler",
-		importer: () => import("./pi-server-CxnVaUBN.mjs")
+		importer: () => import("./pi-server-D9cbBJEN.mjs")
 	},
 	"8483e7aab4ea02e70cda55c6ca712585094a7b9086a6fb7e64713bb32ab83eb6": {
 		functionName: "getPiServerStatus_createServerFn_handler",
-		importer: () => import("./pi-server-CxnVaUBN.mjs")
+		importer: () => import("./pi-server-D9cbBJEN.mjs")
 	},
 	"a9982220ec79e9411aea0f176499502d9bbd1431712e77054090ea31a4b3eae3": {
 		functionName: "lookupYoutube_createServerFn_handler",
-		importer: () => import("./youtube-BWdQhkJ3.mjs")
+		importer: () => import("./youtube-N6Oxd51Z.mjs")
 	},
 	"ae46df49404c14d843363de5516f9305076eb89646915480f3d90f0be2773fcd": {
 		functionName: "approvePiPayment_createServerFn_handler",
-		importer: () => import("./pi-server-CxnVaUBN.mjs")
+		importer: () => import("./pi-server-D9cbBJEN.mjs")
 	}
 };
 async function getServerFnById(id, access) {
@@ -2040,7 +2044,7 @@ var getBaseManifest = getProdBaseManifest;
 var createEarlyHintsForRequest = createEarlyHintsCollector;
 async function loadEntries() {
 	const [routerEntry, startEntry, pluginAdapters] = await Promise.all([
-		import("./router-ghtU2N__.mjs"),
+		import("./router-B3VE9i_2.mjs"),
 		import("./start-COmmreO7.mjs"),
 		import("./empty-plugin-adapters-CeyhLWeJ.mjs")
 	]);

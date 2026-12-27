@@ -1,4 +1,4 @@
-// node_modules/.nitro/vite/services/ssr/assets/pi-config-Dn2xvzQN.js
+// node_modules/.nitro/vite/services/ssr/assets/pi-config-BciuIYQK.js
 var ALLOWED_SCOPES = /* @__PURE__ */ new Set([
 	"username",
 	"payments",
@@ -34,7 +34,7 @@ function parsePositiveNumber(value, fallback) {
 	return Number.isFinite(n) && n > 0 ? n : fallback;
 }
 function parsePiScopes(raw) {
-	const parts = (raw ?? "username,payments,wallet_address").split(",").map((s) => s.trim()).filter((s) => ALLOWED_SCOPES.has(s));
+	const parts = (raw ?? "username,payments").split(",").map((s) => s.trim()).filter((s) => ALLOWED_SCOPES.has(s));
 	return parts.length > 0 ? Array.from(new Set(parts)) : ["username", "payments"];
 }
 var PI_DEFAULTS = {
@@ -42,6 +42,7 @@ var PI_DEFAULTS = {
 	appUrl: readViteEnv("VITE_APP_URL") ?? "https://localhost:3000",
 	sdkUrl: "https://sdk.minepi.com/pi-sdk.js",
 	sdkVersion: "2.0",
+	authLoginUrl: "https://backend.appstudio-u7cm9zhmha0ruwv8.piappengine.com/pi/auth/v1/login",
 	apiUrl: "https://api.minepi.com/v2",
 	license: readViteEnv("VITE_PI_LICENSE") ?? "PiOS-1.0",
 	sandbox: parseBool(readViteEnv("VITE_PI_SANDBOX"), true),
@@ -82,9 +83,9 @@ var PI_ENV_TABLE = [
 	{
 		name: "VITE_PI_SANDBOX",
 		scope: "Client",
-		required: true,
-		defaultValue: "true",
-		purpose: "Pi.init sandbox mode"
+		required: false,
+		defaultValue: "auto",
+		purpose: "Auto-detected by Pi.init"
 	},
 	{
 		name: "VITE_PI_NETWORK",
@@ -97,7 +98,7 @@ var PI_ENV_TABLE = [
 		name: "VITE_PI_SCOPES",
 		scope: "Client",
 		required: true,
-		defaultValue: "username,payments,wallet_address",
+		defaultValue: "username,payments",
 		purpose: "Pi.authenticate scopes"
 	},
 	{
@@ -122,7 +123,7 @@ var PI_ENV_TABLE = [
 		purpose: "Pi Platform API base"
 	},
 	{
-		name: "PI_API_KEY",
+		name: "PI_NETWORK_API_KEY",
 		scope: "Server",
 		required: true,
 		defaultValue: "(secret)",

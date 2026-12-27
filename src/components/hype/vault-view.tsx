@@ -7,7 +7,7 @@ import { buildPaymentIntent, submitPiPayment } from "@/lib/pi-sdk";
 import { getPiServerStatus } from "@/lib/pi-server";
 import { useHype } from "@/lib/hype-store";
 import { CoverArt } from "./cover-art";
-import { GlitchTitle, PageEnter, StrandOrb } from "./motion";
+import { GlitchTitle, PageEnter } from "./motion";
 import { usePlayer } from "./player";
 
 export function VaultView({ onVote }: { onVote: () => void }) {
@@ -30,10 +30,10 @@ export function VaultView({ onVote }: { onVote: () => void }) {
       const status = await getPiServerStatus();
       if (!status.apiConfigured) {
         recordIntent(
-          "U2A payment prepared, awaiting PI_API_KEY",
-          `Set PI_API_KEY on the server to enable POST /v2/payments/:id/approve & /complete (${intent.amount} π).`,
+          "U2A payment prepared, awaiting PI_NETWORK_API_KEY",
+          `Set PI_NETWORK_API_KEY on the server to enable POST /v2/payments/:id/approve & /complete (${intent.amount} π).`,
         );
-        toast("Add PI_API_KEY in server environment variables before firing live Pi payments.");
+        toast("Add PI_NETWORK_API_KEY in server environment variables before firing live Pi payments.");
         return;
       }
 
@@ -54,14 +54,11 @@ export function VaultView({ onVote }: { onVote: () => void }) {
 
   return (
     <PageEnter className="space-y-5">
-      <header className="flex items-center gap-3">
-        <StrandOrb />
-        <div className="min-w-0">
-          <GlitchTitle text="Vault" />
-          <p className="text-sm text-muted">
-            Editions you hold forever. {POOL_SHARE * 100}% of modeled YouTube and Spotify revenue sits in a 3-of-5 pool and splits across holders.
-          </p>
-        </div>
+      <header className="min-w-0">
+        <GlitchTitle text="Vault" />
+        <p className="text-sm text-muted">
+          Editions you hold forever. {POOL_SHARE * 100}% of modeled YouTube and Spotify revenue sits in a 3-of-5 pool and splits across holders.
+        </p>
       </header>
 
       {owned.length > 0 && (

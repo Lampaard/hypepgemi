@@ -1,7 +1,7 @@
 import { t as createServerRpc } from "./createServerRpc-DAydqu_B.mjs";
 import { n as createServerFn } from "./ssr.mjs";
-import { h as youtubeThumb, m as splitVideoCopy, p as parseYouTubeId } from "./hype-data-4bXq9__4.mjs";
-// node_modules/.nitro/vite/services/ssr/assets/youtube-BWdQhkJ3.js
+import { f as parseYouTubeId, m as youtubeThumb, p as splitVideoCopy } from "./hype-data-BXlDOs3v.mjs";
+// node_modules/.nitro/vite/services/ssr/assets/youtube-N6Oxd51Z.js
 var PUBLIC_INNERTUBE_KEY = "AIzaSyAO_FJ2SlqU8Q4STEHLGCilw_Y9_11qcW8";
 function extractObject(html, key, from = 0) {
 	const marker = `"${key}":`;

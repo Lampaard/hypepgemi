@@ -36,6 +36,20 @@ function requestHost(event: GrokPwaEvent): string {
   );
 }
 
+const PI_CSP = [
+  "default-src 'self'",
+  "script-src 'self' 'unsafe-inline' https://sdk.minepi.com https://grok.com https://www.youtube.com https://s.ytimg.com",
+  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+  "font-src 'self' https://fonts.gstatic.com data:",
+  "img-src 'self' data: blob: https://i.ytimg.com https://yt3.ggpht.com https://og.grok.me https://sdk.minepi.com https://socialchain.app",
+  "media-src 'self' blob: data:",
+  "frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://*.minepi.com https://*.pinet.com",
+  "connect-src 'self' https://socialchain.app https://sdk.minepi.com https://www.youtube.com",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "frame-ancestors 'self' https://*.pinet.com https://*.minepi.com https://ai.studio https://*.aistudio.google.com https://*.googleusercontent.com https://*.grok.com https://*.grok-sandbox.com",
+].join("; ");
+
 function injectHeadStreaming(response: Response, host: string): Response {
   const injector = createHeadInjector({
     host,
@@ -53,6 +67,8 @@ function injectHeadStreaming(response: Response, host: string): Response {
   );
   const headers = new Headers(response.headers);
   headers.delete("content-length");
+  headers.delete("x-frame-options");
+  headers.set("content-security-policy", PI_CSP);
   return new Response(transformed, {
     status: response.status,
     statusText: response.statusText,

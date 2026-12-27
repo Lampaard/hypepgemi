@@ -1,14 +1,16 @@
-import { Headphones, ThumbsDown, ThumbsUp } from "lucide-react";
+import { useEffect } from "react";
+import { ArrowRight, BarChart3, Headphones, ThumbsDown, ThumbsUp } from "lucide-react";
 import { toast } from "sonner";
+import HoloCard from "@/components/bits/HoloCard";
 import PeekRating from "@/components/bits/PeekRating";
 import { StrandsPlayButton } from "@/components/bits/StrandsPlayButton";
-import { compact, type Track } from "@/lib/hype-data";
+import { compact, parseYouTubeId, type Track } from "@/lib/hype-data";
 import { useHype } from "@/lib/hype-store";
 import { cn } from "@/lib/utils";
 import { ApprovalBar } from "./approval-bar";
 import { CoverArt } from "./cover-art";
 import { ElectricMark } from "./motion";
-import { usePlayer } from "./player";
+import { TrackCopyPanel, usePlayer } from "./player";
 import { Equalizer } from "./visualizer";
 
 function CommunityScore({ approval, label }: { approval: number; label: string }) {
@@ -27,16 +29,129 @@ function CommunityScore({ approval, label }: { approval: number; label: string }
   );
 }
 
+function FeaturedHoloCard({ queue }: { queue: Track[] }) {
+  const { stats } = useHype();
+  const player = usePlayer();
+  const active = player.displayTrack;
+
+  if (!active) return null;
+
+  const s = stats(active);
+  const isPlaying = player.track?.id === active.id && player.playing;
+  const hasVideo = Boolean(parseYouTubeId(active.youtubeUrl));
+
+  return (
+    <section
+      aria-label="Featured player"
+      className="glass mx-auto w-full max-w-[360px] space-y-2.5 rounded-[18px] p-2.5 sm:max-w-[520px] sm:space-y-3.5 sm:rounded-card sm:p-3.5 lg:max-w-[620px]"
+    >
+      {hasVideo ? (
+        <HoloCard
+          overlay
+          preset="rainbow"
+          width="100%"
+          aspectRatio={16 / 9}
+          radius={14}
+          tiltMax={3.5}
+          hoverScale={1}
+          foilColor="#d9ecff"
+          glare={0.32}
+          edgeSparkle={0.9}
+          frame={2}
+          alt={`${active.title} holographic video player`}
+          className="mx-auto w-full"
+        >
+          <div ref={player.setCardSlot} className="size-full overflow-hidden rounded-[14px] bg-surface" />
+        </HoloCard>
+      ) : (
+        <HoloCard
+          image={active.art}
+          preset="cosmos"
+          width="100%"
+          aspectRatio={16 / 9}
+          radius={14}
+          tiltMax={6}
+          hoverScale={1.01}
+          foilColor="#e2e6ec"
+          glare={0.45}
+          edgeSparkle={0.85}
+          frame={2.5}
+          alt={`${active.title} holographic cover`}
+          className="mx-auto w-full"
+        >
+          {!active.art && <CoverArt track={active} />}
+        </HoloCard>
+      )}
+
+      <div className="flex items-start justify-between gap-2.5">
+        <div className="min-w-0 flex-1 space-y-0.5 sm:space-y-1">
+          <div className="type-meta flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[11px] text-muted sm:text-xs">
+            <span>{active.kind}</span>
+            {s.minted && (
+              <>
+                <span aria-hidden="true">·</span>
+                <span className="font-semibold text-gold">NFT edition</span>
+              </>
+            )}
+            <span aria-hidden="true">·</span>
+            <span className="inline-flex items-center gap-1 font-semibold tabular-nums text-cyan">
+              <Headphones className="size-3" aria-hidden />
+              {compact(s.listens)} views
+            </span>
+          </div>
+          <div className="flex items-center gap-1.5 sm:gap-2">
+            <h2 className="font-display truncate text-base font-extrabold leading-tight text-fg sm:text-xl">
+              {active.title}
+            </h2>
+            {isPlaying && <Equalizer />}
+          </div>
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
+            <p className="type-meta text-[11px] text-muted sm:text-xs">{active.artist}</p>
+            <CommunityScore approval={s.approval} label={`${active.title} community score`} />
+          </div>
+        </div>
+        <StrandsPlayButton
+          playing={isPlaying}
+          onClick={() => (player.track?.id === active.id ? player.toggle() : player.play(active, queue))}
+          aria-label={isPlaying ? `Stop ${active.title}` : `Play ${active.title}`}
+        />
+      </div>
+
+      <TrackCopyPanel track={active} compactMode />
+
+      <button
+        type="button"
+        onClick={() => player.open(active, queue)}
+        className="flex h-10 w-full items-center justify-center gap-2 rounded-xl border border-cyan/45 bg-surface-2/90 text-[13px] font-bold text-fg transition-all duration-150 hover:border-cyan hover:text-cyan active:scale-[0.98] sm:h-11 sm:text-sm"
+      >
+        <BarChart3 className="size-4 text-gold" aria-hidden />
+        <span>Statistics</span>
+        <ArrowRight className="size-4 text-cyan" aria-hidden />
+      </button>
+    </section>
+  );
+}
+
 function TrackRow({ track, queue, rank }: { track: Track; queue: Track[]; rank: number }) {
   const { stats } = useHype();
   const player = usePlayer();
-  const active = player.track?.id === track.id;
-  const isPlaying = active && player.playing;
+  const active = player.displayTrack?.id === track.id;
+  const isPlaying = player.track?.id === track.id && player.playing;
   const s = stats(track);
   return (
     <div className={cn("glass flex items-center gap-3 rounded-2xl p-2.5", active && "border-cyan/50")}>
-      <span className={cn("w-5 text-center text-sm font-semibold tabular-nums", rank === 1 ? "text-gold" : "text-muted")}>{rank}</span>
-      <button type="button" onClick={() => player.play(track, queue, true)} className="flex min-w-0 flex-1 items-center gap-3 text-left" aria-label={`Open ${track.title}`}>
+      <span className={cn("w-5 text-center text-sm font-semibold tabular-nums", rank === 1 ? "text-gold" : "text-muted")}>
+        {rank}
+      </span>
+      <button
+        type="button"
+        onClick={() => {
+          player.play(track, queue);
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }}
+        className="flex min-w-0 flex-1 items-center gap-3 text-left"
+        aria-label={`Load ${track.title} in HoloCard player`}
+      >
         <div className="size-14 shrink-0 overflow-hidden rounded-xl">
           <CoverArt track={track} />
         </div>
@@ -58,9 +173,17 @@ function TrackRow({ track, queue, rank }: { track: Track; queue: Track[]; rank: 
           </div>
         </div>
       </button>
+      <button
+        type="button"
+        onClick={() => player.open(track, queue)}
+        aria-label={`Statistics for ${track.title}`}
+        className="flex size-9 shrink-0 items-center justify-center rounded-full border border-white/10 bg-surface-2/80 text-muted transition-colors hover:border-cyan/50 hover:text-cyan"
+      >
+        <BarChart3 className="size-4" />
+      </button>
       <StrandsPlayButton
         playing={isPlaying}
-        onClick={() => (active ? player.toggle() : player.play(track, queue))}
+        onClick={() => (player.track?.id === track.id ? player.toggle() : player.play(track, queue))}
         aria-label={isPlaying ? `Stop ${track.title}` : `Play ${track.title}`}
       />
     </div>
@@ -83,7 +206,12 @@ function VoteCard({ track }: { track: Track }) {
   return (
     <article className="glass space-y-3 rounded-2xl p-3">
       <div className="flex items-center gap-3">
-        <button type="button" onClick={() => player.play(track, [track], true)} aria-label={`Preview ${track.title}`} className="relative size-16 shrink-0 overflow-hidden rounded-xl">
+        <button
+          type="button"
+          onClick={() => player.play(track, [track], true)}
+          aria-label={`Preview ${track.title}`}
+          className="relative size-16 shrink-0 overflow-hidden rounded-xl"
+        >
           <CoverArt track={track} />
         </button>
         <div className="min-w-0 flex-1">
@@ -105,10 +233,18 @@ function VoteCard({ track }: { track: Track }) {
         </p>
       ) : (
         <div className="grid grid-cols-2 gap-2">
-          <button type="button" onClick={() => cast("up")} className="flex h-11 items-center justify-center gap-2 rounded-xl bg-cyan font-semibold text-cyan-ink transition-transform duration-150 active:scale-[0.96]">
+          <button
+            type="button"
+            onClick={() => cast("up")}
+            className="flex h-11 items-center justify-center gap-2 rounded-xl bg-cyan font-semibold text-cyan-ink transition-transform duration-150 active:scale-[0.96]"
+          >
             <ThumbsUp className="size-4" /> Hype +{voteWeight}
           </button>
-          <button type="button" onClick={() => cast("down")} className="flex h-11 items-center justify-center gap-2 rounded-xl bg-surface-2 font-medium transition-transform duration-150 active:scale-[0.96]">
+          <button
+            type="button"
+            onClick={() => cast("down")}
+            className="flex h-11 items-center justify-center gap-2 rounded-xl bg-surface-2 font-medium transition-transform duration-150 active:scale-[0.96]"
+          >
             <ThumbsDown className="size-4" /> Pass
           </button>
         </div>
@@ -122,12 +258,18 @@ function VoteCard({ track }: { track: Track }) {
 
 export function ChartsView({ pane, onPane }: { pane: "charts" | "vote"; onPane: (p: "charts" | "vote") => void }) {
   const { minted, voting, pioneer, voteWeight } = useHype();
+  const { setFeaturedTrack } = usePlayer();
+
+  useEffect(() => {
+    const hero = minted.find((t) => parseYouTubeId(t.youtubeUrl)) ?? minted[0] ?? null;
+    setFeaturedTrack(hero, minted);
+  }, [minted, setFeaturedTrack]);
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-3.5 sm:space-y-5">
       <section className="relative overflow-hidden rounded-card border border-white/10 bg-bg/25">
-        <div className="grid grid-cols-[7.25rem_minmax(0,1fr)] items-center gap-1 py-2 pr-3 sm:grid-cols-[11rem_minmax(0,1fr)] sm:py-3 sm:pr-5">
-          <div className="h-32 sm:h-40">
+        <div className="grid grid-cols-[6rem_minmax(0,1fr)] items-center gap-1 py-1.5 pr-3 sm:grid-cols-[11rem_minmax(0,1fr)] sm:py-3 sm:pr-5">
+          <div className="h-24 sm:h-40">
             <ElectricMark />
           </div>
           <div className="relative min-w-0 space-y-1.5">
@@ -148,6 +290,8 @@ export function ChartsView({ pane, onPane }: { pane: "charts" | "vote"; onPane: 
           </div>
         </div>
       </section>
+
+      <FeaturedHoloCard queue={minted} />
 
       <dl className="grid grid-cols-3 gap-2 text-center">
         {[

@@ -95,13 +95,11 @@ const base = {
 export interface VideoCopy {
   description: string;
   lyrics: string;
-  piosNotice: string;
 }
 
 const MISSING_COPY: VideoCopy = {
   description: "The video page did not include a description.",
   lyrics: "No lyrics were written in the video description.",
-  piosNotice: "No PiOS notice was included on the video.",
 };
 
 export const SEED_TRACKS: Track[] = [
@@ -118,26 +116,17 @@ export const SEED_TRACKS: Track[] = [
     holders: 88,
     raw: `Old-school full-on psytrance celebrating Pi Network
 
-Just like PiOS fosters unrestricted code-sharing among developers (while keeping the power inside the Pi Network), this track grows from the infinite π spiral and the mycelial underground of 60+ million Pioneers tapping, mining, and awakening the blockchain together.
+This track grows from the infinite π spiral and the mycelial underground of 60+ million Pioneers tapping, mining, and awakening the blockchain together.
 
-About PiOS (from the official repo)
-Pi Open Source (PiOS) is the license created by Pi Network to encourage community developers to open-source their applications and tools exclusively for the Pi Ecosystem. 
-It promotes collaboration, code sharing, and the growth of high-quality Pi Apps — exactly like the mycelial network connecting millions of Pioneers.  
-
-Check the official PiOS repository:
-https://github.com/pi-apps/PiOS 
- 
 Join the movement
 Mine Pi daily → https://minepi.com/plomplo (use invite code if needed)
 
-KYC & get verified → Mainnet is coming  
-#PiNetwork #PiOS #PiOpenSource #Psytrance #FullOnPsytrance #Pioneers #Mainnet #CryptoPsytrance
+KYC & get verified → Mainnet is coming
+#PiNetwork #Psytrance #FullOnPsytrance #Pioneers #Mainnet #CryptoPsytrance
 
-https://github.com/pi-apps/PiOS 
- 
 We are the mycelium. We are the network.
 
-Pi Becoming.  Drop a  if you’re a Pioneer and tag your security circle below!`,
+Pi Becoming. Drop a note if you’re a Pioneer and tag your security circle below!`,
   }),
   streamTrack({
     id: "pi-abyss",
@@ -153,22 +142,14 @@ Pi Becoming.  Drop a  if you’re a Pioneer and tag your security circle below!`
     raw: `Black Metal Anthem Forged for the Pi Network Mining Horde
 
 Tens of millions of Pioneers chained to the endless decimal spiral…
-The irrational tyrant awakens. 
-The circle never closes. 
+The irrational tyrant awakens.
+The circle never closes.
 The mining legion attacks from the frozen blockchain abyss.
 This track is pure artistic black metal expression and a dark tribute to the global Pi Pioneer community.
 
-PiOS – Open Source Resources (according to https://github.com/pi-apps/PiOS)
-PiOS is the community-driven open-source license for Pi Network-related projects. 
-The repository maintains a public registry of SDKs/libraries and applications committed to creating Open Source Applications under the PiOS license.→ PiOS Repository: https://github.com/pi-apps/PiOS → Full PiOS App & Library List (community-maintained): https://github.com/pi-apps/PiOS/blob/main/list.md  
-All listed projects extend Pi functionality and are managed by their respective community maintainers.
+Start mining with millions of others: https://minepi.com/plomplo
 
-Start mining with millions of others: https://minepi.com/plomplo 
-
-#PiNetwork #PiOS #BlackMetal #CryptoBlackMetal #PiPioneers #BlackMetal2026
-
-Trademark Notice:
-Pi, Pi Network and the Pi logo are trademarks of the Pi Community Company. This video is an unofficial artistic tribute and is not affiliated with or endorsed by Pi Network.
+#PiNetwork #BlackMetal #CryptoBlackMetal #PiPioneers #BlackMetal2026
 
 Hail the Pi Abyss.
 Mine. Blast. Repeat.
@@ -324,12 +305,12 @@ function findMarker(text: string, pattern: RegExp, from = 0): { index: number; l
   return { index: from + match.index, length: match[0].length };
 }
 
-/** Description, lyric sheet and PiOS notice are split strictly on explicit headings so promo text is never mislabeled as lyrics. */
+/** Description and lyric sheet are split strictly on explicit headings so promo text is never mislabeled as lyrics. */
 export function splitVideoCopy(raw: string): VideoCopy {
   const text = raw.replace(/\r/g, "").replace(/\u00a0/g, " ").replace(/[ \t]+\n/g, "\n").replace(/\n{3,}/g, "\n\n").trim();
   if (!text) return { ...MISSING_COPY };
 
-  const sections: Array<{ kind: "lyrics" | "pios"; start: number; contentStart: number }> = [];
+  const sections: Array<{ kind: "lyrics" | "skip"; start: number; contentStart: number }> = [];
   const lyricHeader = findMarker(text, /(?:^|\n)\s*(?:lyrics|lời bài hát)\s*[:：]\s*/i);
   const bracketVerse = !lyricHeader
     ? findMarker(text, /(?:^|\n)\s*\[(?:intro|verse|pre-chorus|chorus|bridge|outro|hook)(?:\s+\d+)?\]/i)
@@ -352,13 +333,13 @@ export function splitVideoCopy(raw: string): VideoCopy {
   const trademarkOnly = !piosHeader ? findMarker(text, /(?:^|\n)\s*trademark notice\s*[:：]/i) : null;
   if (piosHeader) {
     sections.push({
-      kind: "pios",
+      kind: "skip",
       start: piosHeader.index,
       contentStart: piosHeader.index,
     });
   } else if (trademarkOnly) {
     sections.push({
-      kind: "pios",
+      kind: "skip",
       start: trademarkOnly.index,
       contentStart: trademarkOnly.index,
     });
@@ -368,14 +349,12 @@ export function splitVideoCopy(raw: string): VideoCopy {
 
   const description = (sections.length > 0 ? text.slice(0, sections[0].start) : text).trim();
   let lyrics = "";
-  let piosNotice = "";
 
   for (let i = 0; i < sections.length; i++) {
     const cur = sections[i];
     const end = i + 1 < sections.length ? sections[i + 1].start : text.length;
     const chunk = text.slice(cur.contentStart, end).trim();
     if (cur.kind === "lyrics" && !lyrics) lyrics = chunk;
-    if (cur.kind === "pios" && !piosNotice) piosNotice = chunk;
   }
 
   // Strip trailing hashtag lines or lone URLs out of extracted lyrics while preserving the real lines.
@@ -390,7 +369,6 @@ export function splitVideoCopy(raw: string): VideoCopy {
   return {
     description: description || MISSING_COPY.description,
     lyrics: lyrics || MISSING_COPY.lyrics,
-    piosNotice: piosNotice || MISSING_COPY.piosNotice,
   };
 }
 
@@ -415,7 +393,6 @@ function streamTrack(input: {
     artist: "Hype4Pi",
     description: copy.description,
     lyrics: copy.lyrics,
-    piosNotice: copy.piosNotice,
     kind: "Human",
     youtubeUrl: `https://www.youtube.com/watch?v=${input.youtubeId}`,
     art: youtubeThumb(input.youtubeId),

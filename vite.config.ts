@@ -163,6 +163,27 @@ export default defineConfig(({ command, isPreview }) => ({
     pgliteBootstrapPlugin(),
     // Before tanstackStart so /auth/popup never falls through to the SPA.
     authPopupPlugin(),
+    {
+      name: "app-builder:pi-validation-cors",
+      apply: "serve",
+      configureServer(server) {
+        server.middlewares.use((req, res, next) => {
+          const pathOnly = (req.url ?? "").split("?", 1)[0];
+          if (pathOnly !== "/pi-app-validation.txt") return next();
+          res.setHeader("Access-Control-Allow-Origin", "*");
+          res.setHeader("Access-Control-Allow-Methods", "GET, HEAD, OPTIONS");
+          res.setHeader("Access-Control-Allow-Headers", "*");
+          res.setHeader("Cache-Control", "no-cache");
+          res.setHeader("X-Content-Type-Options", "nosniff");
+          if ((req.method ?? "GET").toUpperCase() === "OPTIONS") {
+            res.statusCode = 204;
+            res.end();
+            return;
+          }
+          next();
+        });
+      },
+    },
     // Dev-only /__app-env, read by scripts/check-auth-invariant.mjs.
     appEnvPlugin(),
     // PWA head + ?install=1 tutorial page; runs before Start/Nitro.
@@ -174,6 +195,19 @@ export default defineConfig(({ command, isPreview }) => ({
           nitro({
             preset: "node-server",
             serverDir: "./server",
+            routeRules: {
+              "/pi-app-validation.txt": {
+                cors: true,
+                headers: {
+                  "access-control-allow-origin": "*",
+                  "access-control-allow-methods": "GET, HEAD, OPTIONS",
+                  "access-control-allow-headers": "*",
+                  "cache-control": "no-cache",
+                  "content-type": "text/plain; charset=utf-8",
+                  "x-content-type-options": "nosniff",
+                },
+              },
+            },
           }),
         ]
       : []),

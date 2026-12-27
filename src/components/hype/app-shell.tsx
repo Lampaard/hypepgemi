@@ -11,7 +11,7 @@ import { CouncilView } from "./council-view";
 import { CoverArt } from "./cover-art";
 import { DropView } from "./drop-view";
 import { CosmosField } from "./motion";
-import { FullPlayer, MiniPlayer, PlayerProvider } from "./player";
+import { FullPlayer, MiniPlayer, PersistentVideoLayer, PlayerProvider } from "./player";
 import { VaultView } from "./vault-view";
 
 export type TabId = "charts" | "vault" | "drop" | "chain" | "council";
@@ -163,6 +163,7 @@ function Shell() {
           </nav>
         </div>
       </div>
+      <PersistentVideoLayer />
       <FullPlayer />
       <Ceremony />
       <Toaster theme="dark" position="top-center" />

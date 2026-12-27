@@ -19,7 +19,12 @@ import {
   type Profile,
   type Track,
 } from "@/lib/hype-data";
-import { authenticatePioneer, type PiPaymentDTO, type Pioneer } from "@/lib/pi-sdk";
+import {
+  authenticatePioneer,
+  resumeIncompletePayment,
+  type PiPaymentDTO,
+  type Pioneer,
+} from "@/lib/pi-sdk";
 
 const PROFILE_KEY = "hype4pi-profile";
 const UPLOADS_KEY = "hype4pi-uploads";
@@ -129,7 +134,7 @@ export function HypeProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     const session = readJson<Pioneer>(SESSION_KEY);
-    if (session?.username) setPioneer(session);
+    if (session?.mode === "sandbox" && session.username) setPioneer(session);
     const saved = readJson<Partial<Profile>>(PROFILE_KEY);
     if (saved) setProfile({ ...EMPTY_PROFILE, ...saved, ledger: saved.ledger ?? [] });
     const ups = readJson<Track[]>(UPLOADS_KEY);
@@ -138,7 +143,7 @@ export function HypeProvider({ children }: { children: ReactNode }) {
   }, []);
 
   useEffect(() => {
-    if (!ready) return;
+    if (!ready || pioneer.mode === "pi") return;
     localStorage.setItem(SESSION_KEY, JSON.stringify(pioneer));
   }, [pioneer, ready]);
 
@@ -349,10 +354,27 @@ export function HypeProvider({ children }: { children: ReactNode }) {
     setConnecting(true);
     setPiError(null);
     try {
-      const { pioneer: next, accessToken, sessionToken } = await authenticatePioneer((payment) => setIncomplete(payment));
+      const { pioneer: next, accessToken, sessionToken, incompletePayments } = await authenticatePioneer((payment) =>
+        setIncomplete(payment),
+      );
       setPioneer(next);
       setPiAccessToken(accessToken);
       setPiSessionToken(sessionToken);
+
+      for (const pending of incompletePayments) {
+        try {
+          const result = await resumeIncompletePayment(pending.identifier, accessToken);
+          if (result.action === "completed" || result.action === "cancelled") {
+            setIncomplete((cur) => (cur?.identifier === pending.identifier ? null : cur));
+          }
+        } catch (resumeErr) {
+          setPiError(
+            resumeErr instanceof Error
+              ? resumeErr.message
+              : `Incomplete payment (${pending.identifier}) could not be resumed yet.`,
+          );
+        }
+      }
     } catch (err) {
       setPiError(err instanceof Error ? err.message : "Pi authentication failed.");
     } finally {

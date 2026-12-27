@@ -79,10 +79,73 @@ var createLucideIcon = (iconName, iconNode) => {
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
+var ArrowRight = createLucideIcon("arrow-right", [["path", {
+	d: "M5 12h14",
+	key: "1ays0h"
+}], ["path", {
+	d: "m12 5 7 7-7 7",
+	key: "xquz4c"
+}]]);
+/**
+* @license lucide-react v0.510.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var ChartColumn = createLucideIcon("chart-column", [
+	["path", {
+		d: "M3 3v16a2 2 0 0 0 2 2h16",
+		key: "c24i48"
+	}],
+	["path", {
+		d: "M18 17V9",
+		key: "2bz60n"
+	}],
+	["path", {
+		d: "M13 17V5",
+		key: "1frdt8"
+	}],
+	["path", {
+		d: "M8 17v-3",
+		key: "17ska0"
+	}]
+]);
+/**
+* @license lucide-react v0.510.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
 var ChevronDown = createLucideIcon("chevron-down", [["path", {
 	d: "m6 9 6 6 6-6",
 	key: "qrunsl"
 }]]);
+/**
+* @license lucide-react v0.510.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Coins = createLucideIcon("coins", [
+	["circle", {
+		cx: "8",
+		cy: "8",
+		r: "6",
+		key: "3yglwk"
+	}],
+	["path", {
+		d: "M18.09 10.37A6 6 0 1 1 10.34 18",
+		key: "t5s6rm"
+	}],
+	["path", {
+		d: "M7 6h1v4",
+		key: "1obek4"
+	}],
+	["path", {
+		d: "m16.71 13.88.7.71-2.82 2.82",
+		key: "1rbuyh"
+	}]
+]);
 /**
 * @license lucide-react v0.510.0 - ISC
 *
@@ -296,22 +359,6 @@ var ShieldCheck = createLucideIcon("shield-check", [["path", {
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
-var SkipBack = createLucideIcon("skip-back", [["polygon", {
-	points: "19 20 9 12 19 4 19 20",
-	key: "o2sva"
-}], ["line", {
-	x1: "5",
-	x2: "5",
-	y1: "19",
-	y2: "5",
-	key: "1ocqjk"
-}]]);
-/**
-* @license lucide-react v0.510.0 - ISC
-*
-* This source code is licensed under the ISC license.
-* See the LICENSE file in the root directory of this source tree.
-*/
 var SkipForward = createLucideIcon("skip-forward", [["polygon", {
 	points: "5 4 15 12 5 20 5 4",
 	key: "16p6eg"
@@ -388,6 +435,32 @@ var TriangleAlert = createLucideIcon("triangle-alert", [
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
+var Users = createLucideIcon("users", [
+	["path", {
+		d: "M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2",
+		key: "1yyitq"
+	}],
+	["path", {
+		d: "M16 3.128a4 4 0 0 1 0 7.744",
+		key: "16gr8j"
+	}],
+	["path", {
+		d: "M22 21v-2a4 4 0 0 0-3-3.87",
+		key: "kshegd"
+	}],
+	["circle", {
+		cx: "9",
+		cy: "7",
+		r: "4",
+		key: "nufk8"
+	}]
+]);
+/**
+* @license lucide-react v0.510.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
 var Vault = createLucideIcon("vault", [
 	["rect", {
 		width: "18",
@@ -448,50 +521,4 @@ var Vault = createLucideIcon("vault", [
 		key: "1c9p78"
 	}]
 ]);
-/**
-* @license lucide-react v0.510.0 - ISC
-*
-* This source code is licensed under the ISC license.
-* See the LICENSE file in the root directory of this source tree.
-*/
-var Volume2 = createLucideIcon("volume-2", [
-	["path", {
-		d: "M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z",
-		key: "uqj9uw"
-	}],
-	["path", {
-		d: "M16 9a5 5 0 0 1 0 6",
-		key: "1q6k2b"
-	}],
-	["path", {
-		d: "M19.364 18.364a9 9 0 0 0 0-12.728",
-		key: "ijwkga"
-	}]
-]);
-/**
-* @license lucide-react v0.510.0 - ISC
-*
-* This source code is licensed under the ISC license.
-* See the LICENSE file in the root directory of this source tree.
-*/
-var VolumeX = createLucideIcon("volume-x", [
-	["path", {
-		d: "M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z",
-		key: "uqj9uw"
-	}],
-	["line", {
-		x1: "22",
-		x2: "16",
-		y1: "9",
-		y2: "15",
-		key: "1ewh16"
-	}],
-	["line", {
-		x1: "16",
-		x2: "22",
-		y1: "9",
-		y2: "15",
-		key: "5ykzw1"
-	}]
-]);
-export { Flame as _, ThumbsUp as a, ChevronDown as b, SkipForward as c, Share2 as d, Plus as f, Headphones as g, Landmark as h, TriangleAlert as i, SkipBack as l, Lock as m, Volume2 as n, ThumbsDown as o, Play as p, Vault as r, Square as s, VolumeX as t, ShieldCheck as u, Disc3 as v, Copy as y };
+export { Copy as _, ThumbsDown as a, ChartColumn as b, ShieldCheck as c, Play as d, Lock as f, Disc3 as g, Flame as h, ThumbsUp as i, Share2 as l, Headphones as m, Users as n, Square as o, Landmark as p, TriangleAlert as r, SkipForward as s, Vault as t, Plus as u, Coins as v, ArrowRight as x, ChevronDown as y };

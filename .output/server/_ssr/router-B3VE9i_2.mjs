@@ -1,9 +1,9 @@
 import { o as __toESM } from "../_runtime.mjs";
 import { a as createFileRoute, d as Outlet, f as useRouter, i as lazyRouteComponent, n as HeadContent, o as createRootRoute, p as require_jsx_runtime, r as createRouter, t as Scripts } from "../_libs/@tanstack/react-router+[...].mjs";
-import { i as TriangleAlert } from "../_libs/lucide-react.mjs";
-import { a as string, i as object, n as literal, o as union, r as number } from "../_libs/zod.mjs";
+import { r as TriangleAlert } from "../_libs/lucide-react.mjs";
+import { i as object, n as literal, o as string, r as number, s as union } from "../_libs/zod.mjs";
 import { n as require_react } from "../_libs/hugeicons__react+react.mjs";
-// node_modules/.nitro/vite/services/ssr/assets/router-B9EEnVQ0.js
+// node_modules/.nitro/vite/services/ssr/assets/router-B3VE9i_2.js
 var import_jsx_runtime = require_jsx_runtime();
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var FALLBACK_MESSAGE = "An unexpected error occurred. Try reloading the page.";
@@ -331,7 +331,7 @@ function PreviewHostBridge() {
 	}, [router]);
 	return null;
 }
-var styles_default = "/assets/styles-BUADbRO3.css";
+var styles_default = "/assets/styles-W_AZAD2d.css";
 var APP_NAME = "Hype4Pi";
 var Route$2 = createRootRoute({
 	head: () => ({
@@ -387,16 +387,16 @@ var Route$2 = createRootRoute({
 	component: () => /* @__PURE__ */ import_jsx_runtime.jsxs("html", {
 		lang: "en",
 		suppressHydrationWarning: true,
-		children: [/* @__PURE__ */ import_jsx_runtime.jsx("head", { children: /* @__PURE__ */ import_jsx_runtime.jsx(HeadContent, {}) }), /* @__PURE__ */ import_jsx_runtime.jsxs("body", { children: [
+		children: [/* @__PURE__ */ import_jsx_runtime.jsxs("head", { children: [/* @__PURE__ */ import_jsx_runtime.jsx(HeadContent, {}), /* @__PURE__ */ import_jsx_runtime.jsx("script", { src: "https://sdk.minepi.com/pi-sdk.js" })] }), /* @__PURE__ */ import_jsx_runtime.jsxs("body", { children: [
 			/* @__PURE__ */ import_jsx_runtime.jsx(PreviewHostBridge, {}),
 			/* @__PURE__ */ import_jsx_runtime.jsx(AuthProvider, { children: /* @__PURE__ */ import_jsx_runtime.jsx(Outlet, {}) }),
 			/* @__PURE__ */ import_jsx_runtime.jsx(Scripts, {})
 		] })]
 	})
 });
-var $$splitComponentImporter$1 = () => import("./routes-Dj9Zw2tu.mjs");
+var $$splitComponentImporter$1 = () => import("./routes-dUXkqbh1.mjs");
 var Route$1 = createFileRoute("/")({ component: lazyRouteComponent($$splitComponentImporter$1, "component") });
-var $$splitComponentImporter = () => import("./terms-B_27RkOn.mjs");
+var $$splitComponentImporter = () => import("./terms-CrCViw5n.mjs");
 var Route = createFileRoute("/terms")({ component: lazyRouteComponent($$splitComponentImporter, "component") });
 var rootRouteChildren = {
 	IndexRoute: Route$1.update({

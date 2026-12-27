@@ -36,11 +36,11 @@ function parsePositiveNumber(value: string | undefined, fallback: number): numbe
 }
 
 export function parsePiScopes(raw: string | undefined): PiScope[] {
-  const parts = (raw ?? "username")
+  const parts = (raw ?? "username,payments")
     .split(",")
     .map((s) => s.trim())
     .filter((s): s is PiScope => ALLOWED_SCOPES.has(s as PiScope));
-  return parts.length > 0 ? Array.from(new Set(parts)) : ["username"];
+  return parts.length > 0 ? Array.from(new Set(parts)) : ["username", "payments"];
 }
 
 export const PI_DEFAULTS = {
@@ -85,11 +85,11 @@ export const PI_ENV_TABLE: readonly PiEnvVarSpec[] = [
   { name: "VITE_APP_URL", scope: "Client", required: false, defaultValue: "https://localhost:3000", purpose: "Registered app origin" },
   { name: "VITE_PI_SANDBOX", scope: "Client", required: false, defaultValue: "auto", purpose: "Auto-detected by Pi.init" },
   { name: "VITE_PI_NETWORK", scope: "Client", required: true, defaultValue: "testnet", purpose: "testnet or mainnet" },
-  { name: "VITE_PI_SCOPES", scope: "Client", required: true, defaultValue: "username", purpose: "Pi.authenticate scopes" },
+  { name: "VITE_PI_SCOPES", scope: "Client", required: true, defaultValue: "username,payments", purpose: "Pi.authenticate scopes" },
   { name: "VITE_PI_DEFAULT_COSIGN_AMOUNT", scope: "Client", required: false, defaultValue: "1", purpose: "Default pool co-sign (π)" },
   { name: "VITE_PI_LICENSE", scope: "Client", required: false, defaultValue: "PiOS-1.0", purpose: "PiOS license tag" },
   { name: "PI_API_URL", scope: "Server", required: false, defaultValue: "https://api.minepi.com/v2", purpose: "Pi Platform API base" },
-  { name: "PI_API_KEY", scope: "Server", required: true, defaultValue: "(secret)", purpose: "Approve / complete U2A" },
+  { name: "PI_NETWORK_API_KEY", scope: "Server", required: true, defaultValue: "(secret)", purpose: "Approve / complete U2A" },
   { name: "PI_WALLET_ADDRESS", scope: "Server", required: false, defaultValue: "(G...)", purpose: "App receiving wallet" },
   { name: "PI_WALLET_SECRET", scope: "Server", required: false, defaultValue: "(secret)", purpose: "A2U payouts signer" },
   { name: "DATABASE_URL", scope: "Server", required: false, defaultValue: "(PGLite fallback)", purpose: "Postgres / Neon URL" },

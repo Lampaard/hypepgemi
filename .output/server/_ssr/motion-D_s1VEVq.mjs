@@ -4,14 +4,9 @@ import { a as frame, c as surface, i as target, n as uniforms, o as draw, r as s
 import { p as require_jsx_runtime } from "../_libs/@tanstack/react-router+[...].mjs";
 import { n as gsapWithCSS, t as ScrollTrigger } from "../_libs/gsap.mjs";
 import { a as Program, i as Renderer, n as Texture, r as Mesh, t as Triangle } from "../_libs/ogl.mjs";
-import { t as clsx } from "../_libs/clsx.mjs";
-import { t as twMerge } from "../_libs/tailwind-merge.mjs";
-// node_modules/.nitro/vite/services/ssr/assets/motion-DxA52eHy.js
+// node_modules/.nitro/vite/services/ssr/assets/motion-D_s1VEVq.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
-function cn(...inputs) {
-	return twMerge(clsx(inputs));
-}
 var ROOT = "relative h-full w-full overflow-hidden";
 var CANVAS = "absolute inset-0 block h-full w-full";
 var PLACEMENTS = [
@@ -839,9 +834,9 @@ fn fs_main(@location(0) uv: vec2f, @builtin(position) pixel: vec4f) -> @location
   return vec4f(rgb, a);
 }
 `;
-var clamp$2 = (value, min, max) => Math.min(max, Math.max(min, value));
+var clamp$1 = (value, min, max) => Math.min(max, Math.max(min, value));
 var smoother = (x) => {
-	const t = clamp$2(x, 0, 1);
+	const t = clamp$1(x, 0, 1);
 	return t * t * t * (t * (t * 6 - 15) + 10);
 };
 var probe = null;
@@ -1038,24 +1033,24 @@ function AeroShards({ shardColor = "#896ABD", accentColor = "#A855F7", backgroun
 		lightMode,
 		placement: Math.max(0, PLACEMENTS.indexOf(placement)),
 		material: MATERIALS[material] ?? MATERIALS.glass,
-		count: Math.round(clamp$2(count, 100, 6e3)),
-		shardSize: clamp$2(shardSize, .2, 4),
-		spread: clamp$2(spread, 0, 3),
-		twist: clamp$2(twist, 0, 3),
-		billow: clamp$2(billow, 0, 3),
-		speed: clamp$2(speed, 0, 4),
-		scale: clamp$2(scale, .4, 2.5),
-		depthOfField: clamp$2(depthOfField, 0, 1),
-		glow: clamp$2(glow, 0, 2),
-		grain: clamp$2(grain, 0, .5),
-		vignette: clamp$2(vignette, 0, 1),
+		count: Math.round(clamp$1(count, 100, 6e3)),
+		shardSize: clamp$1(shardSize, .2, 4),
+		spread: clamp$1(spread, 0, 3),
+		twist: clamp$1(twist, 0, 3),
+		billow: clamp$1(billow, 0, 3),
+		speed: clamp$1(speed, 0, 4),
+		scale: clamp$1(scale, .4, 2.5),
+		depthOfField: clamp$1(depthOfField, 0, 1),
+		glow: clamp$1(glow, 0, 2),
+		grain: clamp$1(grain, 0, .5),
+		vignette: clamp$1(vignette, 0, 1),
 		intro,
 		mouseInteraction,
-		mouseStrength: clamp$2(mouseStrength, 0, 1),
+		mouseStrength: clamp$1(mouseStrength, 0, 1),
 		markers: MARKER_STYLES[markers] ?? -1,
 		pulseOnClick,
 		holdToGather,
-		parallax: clamp$2(parallax, 0, 1),
+		parallax: clamp$1(parallax, 0, 1),
 		paused,
 		dpr: Math.max(.5, dpr)
 	};
@@ -1590,7 +1585,7 @@ function AeroShards({ shardColor = "#896ABD", accentColor = "#A855F7", backgroun
 						const want = i / 159 * total;
 						while (cursor < 159 && lengths[cursor + 1] < want) cursor += 1;
 						const span = Math.max(lengths[cursor + 1] - lengths[cursor], 1e-6);
-						const f = clamp$2((want - lengths[cursor]) / span, 0, 1);
+						const f = clamp$1((want - lengths[cursor]) / span, 0, 1);
 						for (let c = 0; c < 3; c += 1) path.position[i * 3 + c] = raw[cursor * 3 + c] + (raw[cursor * 3 + 3 + c] - raw[cursor * 3 + c]) * f;
 					}
 					let px = 0;
@@ -1771,7 +1766,7 @@ function AeroShards({ shardColor = "#896ABD", accentColor = "#A855F7", backgroun
 					let appear = 1;
 					let introBank = 0;
 					if (introOn) {
-						const local = clamp$2((introAge - (level * .22 + Math.max(0, s0 - .1) * (2.4 - (LEVELS - 1) * .22) + shard.arrive * .15)) / .9, 0, 1);
+						const local = clamp$1((introAge - (level * .22 + Math.max(0, s0 - .1) * (2.4 - (LEVELS - 1) * .22) + shard.arrive * .15)) / .9, 0, 1);
 						appear = smoother(local);
 						const glide = (1 - local) * (1 - local);
 						s0 = closed ? s0 - glide * .06 : Math.max(0, s0 - glide * .06);
@@ -2041,7 +2036,7 @@ function AeroShards({ shardColor = "#896ABD", accentColor = "#A855F7", backgroun
 							if (rings.length) ring = ringBand(flat[0], flat[1], level);
 							let reveal = 1;
 							if (introOn) {
-								const across = clamp$2((flat[0] / aspect + 1) * .5, 0, 1);
+								const across = clamp$1((flat[0] / aspect + 1) * .5, 0, 1);
 								reveal = smoother((introAge - (level * .22 + .35 + across * (2.0999999999999996 - (LEVELS - 1) * .22))) / .5);
 							}
 							const fade = FADE[level] * (1 - smoother((markerDepth - 3) / 10) * .45) * reveal;
@@ -2735,7 +2730,7 @@ var FAR = 1e20;
 var ARCS = 5;
 var PULSES = 3;
 var PIXEL_BUDGET = 4e6;
-var hexToRgb$1 = (hex) => {
+var hexToRgb = (hex) => {
 	let h = String(hex || "").replace("#", "");
 	if (h.length === 3) h = h.replace(/./g, (c) => c + c);
 	const n = parseInt(h.slice(0, 6), 16);
@@ -3285,6 +3280,7 @@ var ElectricLogo = ({ src = BOLT, color = "#ecc7ff", glowColor = "#ad6dff", scal
 	const containerRef = import_react.useRef(null);
 	const settingsRef = import_react.useRef(null);
 	const shapeRef = import_react.useRef(null);
+	const [fallback, setFallback] = import_react.useState(false);
 	import_react.useEffect(() => {
 		settingsRef.current = {
 			color,
@@ -3331,132 +3327,151 @@ var ElectricLogo = ({ src = BOLT, color = "#ecc7ff", glowColor = "#ad6dff", scal
 	import_react.useEffect(() => {
 		const container = containerRef.current;
 		if (!container) return void 0;
-		const renderer = new Renderer({
-			dpr: Math.min(window.devicePixelRatio || 1, 2),
-			alpha: true,
-			premultipliedAlpha: true,
-			antialias: false
-		});
-		const gl = renderer.gl;
-		const gl2 = gl;
-		if (!renderer.isWebgl2) {
-			gl.getExtension("WEBGL_lose_context")?.loseContext();
-			return;
-		}
-		gl.clearColor(0, 0, 0, 0);
-		const canvas = gl.canvas;
-		canvas.style.display = "block";
-		canvas.style.width = "100%";
-		canvas.style.height = "100%";
-		container.appendChild(canvas);
-		const makeSlot = () => ({
-			shape: null,
-			field: new Texture(gl, {
-				image: new Float32Array([1e3]),
-				width: 1,
-				height: 1,
-				internalFormat: gl2.R16F,
-				format: gl2.RED,
-				type: gl.FLOAT,
-				minFilter: gl.LINEAR,
-				magFilter: gl.LINEAR,
-				generateMipmaps: false,
-				flipY: false,
-				unpackAlignment: 1
-			}),
-			glow: new Texture(gl, {
-				image: new Float32Array([0, 0]),
-				width: 1,
-				height: 1,
-				internalFormat: gl2.RG16F,
-				format: gl2.RG,
-				type: gl.FLOAT,
-				minFilter: gl.LINEAR,
-				magFilter: gl.LINEAR,
-				generateMipmaps: false,
-				flipY: false,
-				unpackAlignment: 1
-			})
-		});
-		const slots = [makeSlot(), makeSlot()];
+		let renderer;
+		let gl;
+		let gl2;
+		let canvas;
+		let slots;
+		let mesh;
 		const arcEnds = Array.from({ length: 20 }, () => 0);
 		const arcShape = Array.from({ length: 20 }, () => 0);
 		const pulseData = Array.from({ length: 12 }, () => 0);
-		const uniforms = {
-			tFieldFrom: { value: slots[1].field },
-			tGlowFrom: { value: slots[1].glow },
-			tFieldTo: { value: slots[0].field },
-			tGlowTo: { value: slots[0].glow },
-			uMapFrom: { value: [
-				0,
-				0,
-				1,
-				0
-			] },
-			uSizeFrom: { value: [
-				1,
-				1,
-				1,
-				1
-			] },
-			uMapTo: { value: [
-				0,
-				0,
-				1,
-				0
-			] },
-			uSizeTo: { value: [
-				1,
-				1,
-				1,
-				1
-			] },
-			uMorph: { value: 1 },
-			uResolution: { value: [1, 1] },
-			uUnit: { value: 1 },
-			uTime: { value: 0 },
-			uPresence: { value: 0 },
-			uHover: { value: [
-				0,
-				0,
-				0
-			] },
-			uHoverRadius: { value: 120 },
-			uPulses: { value: pulseData },
-			uPulseBoost: { value: 0 },
-			uFlash: { value: 0 },
-			uColor: { value: [
-				1,
-				1,
-				1
-			] },
-			uGlowColor: { value: [
-				.43,
-				.48,
-				1
-			] },
-			uIntensity: { value: 1 },
-			uGlow: { value: 1 },
-			uThickness: { value: 1.8 },
-			uStrands: { value: 3 },
-			uBend: { value: 1 },
-			uCrackle: { value: 1 },
-			uFlicker: { value: .4 },
-			uFill: { value: .5 },
-			uInk: { value: 0 },
-			uArcEnds: { value: arcEnds },
-			uArcShape: { value: arcShape }
+		let uniforms;
+		try {
+			renderer = new Renderer({
+				dpr: Math.min(window.devicePixelRatio || 1, 2),
+				alpha: true,
+				premultipliedAlpha: true,
+				antialias: false
+			});
+			gl = renderer.gl;
+			gl2 = gl;
+			if (!gl || !renderer.isWebgl2) {
+				gl?.getExtension("WEBGL_lose_context")?.loseContext();
+				setFallback(true);
+				return;
+			}
+			gl.clearColor(0, 0, 0, 0);
+			canvas = gl.canvas;
+			canvas.style.display = "block";
+			canvas.style.width = "100%";
+			canvas.style.height = "100%";
+			container.appendChild(canvas);
+			const makeSlot = () => ({
+				shape: null,
+				field: new Texture(gl, {
+					image: new Float32Array([1e3]),
+					width: 1,
+					height: 1,
+					internalFormat: gl2.R16F,
+					format: gl2.RED,
+					type: gl.FLOAT,
+					minFilter: gl.LINEAR,
+					magFilter: gl.LINEAR,
+					generateMipmaps: false,
+					flipY: false,
+					unpackAlignment: 1
+				}),
+				glow: new Texture(gl, {
+					image: new Float32Array([0, 0]),
+					width: 1,
+					height: 1,
+					internalFormat: gl2.RG16F,
+					format: gl2.RG,
+					type: gl.FLOAT,
+					minFilter: gl.LINEAR,
+					magFilter: gl.LINEAR,
+					generateMipmaps: false,
+					flipY: false,
+					unpackAlignment: 1
+				})
+			});
+			slots = [makeSlot(), makeSlot()];
+			uniforms = {
+				tFieldFrom: { value: slots[1].field },
+				tGlowFrom: { value: slots[1].glow },
+				tFieldTo: { value: slots[0].field },
+				tGlowTo: { value: slots[0].glow },
+				uMapFrom: { value: [
+					0,
+					0,
+					1,
+					0
+				] },
+				uSizeFrom: { value: [
+					1,
+					1,
+					1,
+					1
+				] },
+				uMapTo: { value: [
+					0,
+					0,
+					1,
+					0
+				] },
+				uSizeTo: { value: [
+					1,
+					1,
+					1,
+					1
+				] },
+				uMorph: { value: 1 },
+				uResolution: { value: [1, 1] },
+				uUnit: { value: 1 },
+				uTime: { value: 0 },
+				uPresence: { value: 0 },
+				uHover: { value: [
+					0,
+					0,
+					0
+				] },
+				uHoverRadius: { value: 120 },
+				uPulses: { value: pulseData },
+				uPulseBoost: { value: 0 },
+				uFlash: { value: 0 },
+				uColor: { value: [
+					1,
+					1,
+					1
+				] },
+				uGlowColor: { value: [
+					.43,
+					.48,
+					1
+				] },
+				uIntensity: { value: 1 },
+				uGlow: { value: 1 },
+				uThickness: { value: 1.8 },
+				uStrands: { value: 3 },
+				uBend: { value: 1 },
+				uCrackle: { value: 1 },
+				uFlicker: { value: .4 },
+				uFill: { value: .5 },
+				uInk: { value: 0 },
+				uArcEnds: { value: arcEnds },
+				uArcShape: { value: arcShape }
+			};
+			mesh = new Mesh(gl, {
+				geometry: new Triangle(gl),
+				program: new Program(gl, {
+					vertex,
+					fragment,
+					uniforms,
+					depthTest: false,
+					depthWrite: false
+				})
+			});
+		} catch {
+			setFallback(true);
+			return;
+		}
+		const onContextLost = (event) => {
+			event.preventDefault();
+			visible = false;
+			setFallback(true);
 		};
-		const mesh = new Mesh(gl, {
-			geometry: new Triangle(gl),
-			program: new Program(gl, {
-				vertex,
-				fragment,
-				uniforms,
-				depthTest: false,
-				depthWrite: false
-			})
-		});
+		canvas.addEventListener("webglcontextlost", onContextLost, false);
 		const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
 		const pointer = {
 			x: 0,
@@ -3668,7 +3683,7 @@ var ElectricLogo = ({ src = BOLT, color = "#ecc7ff", glowColor = "#ad6dff", scal
 				uniforms.uHoverRadius.value = Math.max(1, s.cursorRadius);
 				uniforms.uPulseBoost.value = boost;
 				uniforms.uFlash.value = flash;
-				const targets = [hexToRgb$1(s.color), hexToRgb$1(s.glowColor)];
+				const targets = [hexToRgb(s.color), hexToRgb(s.glowColor)];
 				const shift = settled ? 1 - Math.exp(-dt / .35) : 1;
 				settled = true;
 				for (let i = 0; i < 2; i++) for (let c = 0; c < 3; c++) hues[i][c] += (targets[i][c] - hues[i][c]) * shift;
@@ -3684,7 +3699,13 @@ var ElectricLogo = ({ src = BOLT, color = "#ecc7ff", glowColor = "#ad6dff", scal
 				ink += ((s.theme === "light" ? 1 : 0) - ink) * (1 - Math.exp(-dt / .25));
 				uniforms.uFill.value = s.fill;
 				uniforms.uInk.value = ink;
-				renderer.render({ scene: mesh });
+				try {
+					renderer.render({ scene: mesh });
+				} catch {
+					visible = false;
+					setFallback(true);
+					return;
+				}
 				s.onRender?.(canvas);
 			}
 			if (visible) raf = requestAnimationFrame(frame);
@@ -3739,6 +3760,7 @@ var ElectricLogo = ({ src = BOLT, color = "#ecc7ff", glowColor = "#ad6dff", scal
 			container.removeEventListener("pointerdown", onDown);
 			container.removeEventListener("pointerleave", onLeave);
 			container.removeEventListener("pointercancel", onLeave);
+			canvas.removeEventListener("webglcontextlost", onContextLost, false);
 			gl.getExtension("WEBGL_lose_context")?.loseContext();
 			if (canvas.parentNode) canvas.parentNode.removeChild(canvas);
 		};
@@ -3746,7 +3768,12 @@ var ElectricLogo = ({ src = BOLT, color = "#ecc7ff", glowColor = "#ad6dff", scal
 	return /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 		ref: containerRef,
 		className: `relative w-full h-full overflow-hidden ${className}`.trim(),
-		style
+		style,
+		children: fallback ? /* @__PURE__ */ import_jsx_runtime.jsx("img", {
+			src: src || BOLT,
+			alt: "",
+			className: "pointer-events-none size-full object-contain p-[12%] opacity-95 drop-shadow-[0_0_16px_rgba(94,238,255,0.55)]"
+		}) : null
 	});
 };
 var MODES = [
@@ -3799,9 +3826,9 @@ var SLICE_B = {
 };
 var CHAR_CLASS = "relative data-[glyph]:invisible after:visible after:absolute after:top-0 after:right-0 after:left-0 after:overflow-hidden after:text-center after:content-[attr(data-glyph)] after:[color:var(--glitch-glyph,currentColor)]";
 var bandMask = (band) => `linear-gradient(#000 var(--glitch-${band}-top, 0%), transparent var(--glitch-${band}-top, 0%), transparent calc(100% - var(--glitch-${band}-bottom, 100%)), #000 calc(100% - var(--glitch-${band}-bottom, 100%)))`;
-var clamp$1 = (v, min, max) => Math.min(max, Math.max(min, v));
+var clamp = (v, min, max) => Math.min(max, Math.max(min, v));
 var bandAt = (u) => {
-	const x = clamp$1(u, 0, 1) * (SLICE_STOPS.length - 1);
+	const x = clamp(u, 0, 1) * (SLICE_STOPS.length - 1);
 	const i = Math.min(SLICE_STOPS.length - 2, Math.floor(x));
 	const f = x - i;
 	const [t0, b0] = SLICE_STOPS[i];
@@ -3813,8 +3840,8 @@ var pingPong = (time, period) => {
 	return p < 1 ? 1 - p : p - 1;
 };
 var fitBand = (top, bottom) => {
-	const t = clamp$1(top, 0, 100);
-	const b = clamp$1(bottom, 0, 100);
+	const t = clamp(top, 0, 100);
+	const b = clamp(bottom, 0, 100);
 	return t + b >= 100 ? [0, 100] : [t, b];
 };
 var makeEvent = (now, ms) => {
@@ -3950,7 +3977,7 @@ var GlitchText = ({ children, speed = .5, enableShadows = true, enableOnHover = 
 			last = now;
 			clock += dt;
 			const burstLeft = now < burstEnd ? 1 - (now - burstStart) / Math.max(1, burstEnd - burstStart) * .55 : 0;
-			const power = Math.max(clamp$1(s.intensity, 0, 1), burstLeft);
+			const power = Math.max(clamp(s.intensity, 0, 1), burstLeft);
 			if (now >= nextStep) step(now, s, power);
 			const live = event && now < event.until ? event : null;
 			const scale = .4 + 1.2 * power;
@@ -4328,7 +4355,7 @@ void main() {
   vec3 color = light ? ink.rgb : mix(ink.rgb * ink.rgb, ink.rgb, spot);
   fragColor = vec4(color * min(1.,energy), min(1., energy));
 }`;
-function createProgram$1(gl, vertex, fragment) {
+function createProgram(gl, vertex, fragment) {
 	const program = gl.createProgram();
 	if (!program) return null;
 	for (const [type, source] of [[gl.VERTEX_SHADER, vertex], [gl.FRAGMENT_SHADER, fragment]]) {
@@ -4406,8 +4433,8 @@ function ParticleRays({ color = "#ff4d3d", particleColor = "#ff9270", intensity 
 			stencil: false
 		});
 		if (!gl || !canvas) return;
-		const beam = createProgram$1(gl, screenVertex, beamFragment);
-		const dust = createProgram$1(gl, dustVertex, dustFragment);
+		const beam = createProgram(gl, screenVertex, beamFragment);
+		const dust = createProgram(gl, dustVertex, dustFragment);
 		if (!beam || !dust) {
 			if (beam) gl.deleteProgram(beam.program);
 			if (dust) gl.deleteProgram(dust.program);
@@ -4605,633 +4632,6 @@ function ParticleRays({ color = "#ff4d3d", particleColor = "#ff9270", intensity 
 		"aria-hidden": "true"
 	});
 }
-var MAX_COLORS = 8;
-var ROLES = 7;
-var VERT = `#version 300 es
-in vec2 position;
-void main() {
-  gl_Position = vec4(position, 0.0, 1.0);
-}
-`;
-var FRAG = `#version 300 es
-precision highp float;
-
-uniform vec2 uResolution;
-uniform vec3 uMotion;
-uniform float uLevel;
-uniform vec3 uColors[8];
-uniform int uCount;
-uniform float uAmplitude;
-uniform float uWaviness;
-uniform float uThickness;
-uniform float uGlow;
-uniform float uTaper;
-uniform float uSpread;
-uniform float uHueShift;
-uniform float uIntensity;
-uniform float uSaturation;
-uniform float uScale;
-uniform float uGlass;
-uniform float uRadius;
-uniform float uRefraction;
-uniform float uDispersion;
-uniform float uRim;
-uniform vec2 uLean;
-uniform float uIntro;
-uniform float uPulse;
-uniform float uLight;
-uniform float uOpacity;
-
-out vec4 fragColor;
-
-const int NB = 10;
-const float PI = 3.14159265;
-
-vec3 hueRotate(vec3 c, float a) {
-  const mat3 toYiq = mat3(0.299, 0.596, 0.211, 0.587, -0.274, -0.523, 0.114, -0.322, 0.312);
-  const mat3 toRgb = mat3(1.0, 1.0, 1.0, 0.956, -0.272, -1.106, 0.621, -0.647, 1.703);
-  vec3 yiq = toYiq * c;
-  float ca = cos(a);
-  float sa = sin(a);
-  yiq.yz = mat2(ca, sa, -sa, ca) * yiq.yz;
-  return max(toRgb * yiq, 0.0);
-}
-
-vec3 grade(vec3 c) {
-  float g = dot(c, vec3(0.2126, 0.7152, 0.0722));
-  c = clamp(mix(vec3(g), c, 1.5 * uSaturation), 0.0, 1.0);
-  return hueRotate(c, uHueShift * 6.2831853);
-}
-
-vec3 lightInk(vec3 L, float halo, vec3 body) {
-  vec3 Lg = grade(L);
-  float lum = dot(Lg, vec3(0.2126, 0.7152, 0.0722));
-  float cov = 1.0 - exp(-lum * 2.6);
-  vec3 hue = Lg / max(max(Lg.r, max(Lg.g, Lg.b)), 1e-4);
-  float white = pow(clamp(min(hue.r, min(hue.g, hue.b)), 0.0, 1.0), 1.4);
-  vec3 ink = pow(hue, vec3(2.2)) * 0.88;
-  float coreAmt = white * smoothstep(0.05, 2.2, lum) * 0.92;
-  vec3 cream = mix(mix(uColors[3], vec3(1.0), 0.3), vec3(1.0, 0.985, 0.95), smoothstep(1.2, 3.5, lum));
-  vec3 c = mix(body, vec3(0.66, 0.69, 0.76), halo * 0.32);
-  c = mix(c, ink, cov * (1.0 - white));
-  return mix(c, cream, clamp(coreAmt, 0.0, 1.0));
-}
-
-float sstep(float a, float b, float x) {
-  float t = clamp((x - a) / (b - a), 0.0, 1.0);
-  return t * t * (3.0 - 2.0 * t);
-}
-
-float erfa(float x) {
-  float a = abs(x);
-  float t = 1.0 / (1.0 + 0.3275911 * a);
-  float y = 1.0 - ((((1.061405429 * t - 1.453152027) * t + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * exp(-a * a);
-  return x < 0.0 ? -y : y;
-}
-
-vec3 grad4(vec3 c0, vec3 c1, vec3 c2, vec3 c3, float p1, float p2, float f) {
-  vec3 c = mix(c0, c1, sstep(0.0, p1, f));
-  c = mix(c, c2, sstep(p1, p2, f));
-  return mix(c, c3, sstep(p2, 1.0, f));
-}
-
-float smaxk(float a, float b, float k) {
-  float h = clamp(0.5 + 0.5 * (b - a) / k, 0.0, 1.0);
-  return mix(a, b, h) + k * h * (1.0 - h);
-}
-
-vec2 sheetW(float tt, float H, float sig, float sigB, float ridges) {
-  float ew = 0.04 * uThickness;
-  float res0;
-  float res1;
-  for (int pass = 0; pass < 2; pass++) {
-    float sg = pass == 0 ? sig : sigB;
-    float fill = 0.5 * (erfa(tt / sg) - erfa((tt - H) / sg)) / H;
-    float se = sqrt(sg * sg + 0.25 * ew * ew * H * H);
-    float de = (tt - H + 0.5 * ew * H) / se;
-    float eg = exp(-de * de) / (se * 1.7724539);
-    float rgw = sqrt(sg * sg + 0.0025 * H * H);
-    float d1 = (tt - 0.45 * H) / rgw;
-    float d2 = (tt - 0.241 * H) / rgw;
-    float rid = 0.04 * (exp(-d1 * d1) * step(1.5, ridges) + 0.7 * exp(-d2 * d2) * step(2.5, ridges)) / (rgw * 1.7724539);
-    float v = 0.6 * fill * (1.0 - 0.55 * uLight) + (1.6 * ew * 0.886 * eg + rid) * (1.0 + 1.3 * uLight);
-    if (pass == 0) res0 = v;
-    else res1 = v;
-  }
-  return vec2(res0, res1);
-}
-
-float axis(float x) {
-  float a = uAmplitude;
-  return -0.2318 + uLean.y * 0.06 + (-0.2394 + uLean.x * 0.1) * x + 0.2815 * a * x * x + 0.3368 * a * x * x * x;
-}
-
-float softp(float z) {
-  return 0.03 * log(1.0 + exp(clamp(z / 0.03, -60.0, 60.0)));
-}
-
-vec3 light(vec2 u, float fp, float bend, float level, out float halo) {
-  float amp = level < 0.65 ? mix(0.25, 1.0, sstep(0.0, 0.65, level)) : mix(1.0, 1.12, (level - 0.65) / 0.35);
-  float grow = clamp((amp - 0.25) / 0.75, 0.0, 1.25);
-  float x = u.x / uScale;
-  float uy = u.y;
-  float ya = axis(x);
-  float taper = max(uTaper, 0.05);
-  float bx = 0.0437 + uMotion.z + uLean.x * 0.08;
-  float bump = exp(-pow((x - bx) / (0.6879 * taper), 2.0));
-  float hW = 0.02 + softp(-0.12 + 0.5324 * uAmplitude * grow * uMotion.y * bump - 0.02);
-  float k = 1.0 * uWaviness;
-  float cphi = cos(0.5 * PI + k * (x + 0.0664) + uMotion.x);
-  float envC = (0.0886 + 0.3 * exp(-pow((x - 0.0634) / 0.6873, 2.0))) * uSpread * grow;
-  float hC = -envC * tanh(cphi / 0.6);
-  float th = 0.051 * uThickness * exp(-pow(cphi / 0.5, 2.0));
-  float sig = sqrt(pow(0.005 + 0.05 * bend, 2.0) + fp * fp + th * th);
-  float sigB = sqrt(0.0064 * max(uGlow, 0.05) * max(uGlow, 0.05) + fp * fp + th * th);
-  float mend = exp(-pow(abs((x + 0.0421) / (0.4235 * taper)), 2.2689));
-  vec3 red = uColors[0];
-  vec3 orange = uColors[1];
-  vec3 amber = uColors[2];
-  vec3 warmWhite = uColors[3];
-  vec3 cyan = uColors[4];
-  vec3 blue = uColors[5];
-  vec3 deep = uColors[6];
-  vec3 orangeEdge = orange * vec3(1.0, 0.85, 0.77);
-  vec3 coolCore = mix(warmWhite, vec3(1.0, 1.0, 0.7), 0.6);
-  vec3 mint = clamp(mix(cyan, warmWhite, 0.35) * vec3(0.92, 1.05, 0.95), 0.0, 1.0);
-  float ridges = float(uCount);
-  float glow = max(uGlow, 0.0);
-  vec3 L = vec3(0.0);
-  vec3 Lb = vec3(0.0);
-  {
-    float H = max(abs(hW), 1e-4);
-    float tt = uy - ya;
-    vec2 w = sheetW(tt, H, sig, sigB, ridges);
-    float f = clamp(tt / H, 0.0, 1.0);
-    vec3 c = grad4(warmWhite, amber, orange, orangeEdge, 0.2351, 0.5643, f);
-    c = mix(c, red, sstep(0.75, 1.0, f) * sstep(0.196, 0.3376, hW));
-    vec3 mean = (grad4(warmWhite, amber, orange, orangeEdge, 0.2351, 0.5643, 0.1) + grad4(warmWhite, amber, orange, orangeEdge, 0.2351, 0.5643, 0.35) + grad4(warmWhite, amber, orange, orangeEdge, 0.2351, 0.5643, 0.6) + grad4(warmWhite, amber, orange, orangeEdge, 0.2351, 0.5643, 0.9)) * 0.25;
-    L += mix(c, mean, sstep(0.3, 1.2, sig / H)) * (w.x * 0.2101 * mend);
-    Lb += mix(c, mean, sstep(0.3, 1.2, sigB / H)) * (w.y * 0.2101 * mend);
-  }
-  {
-    float H = max(abs(hC), 1e-4);
-    float tt = (uy - ya) * (hC >= 0.0 ? 1.0 : -1.0);
-    vec2 w = sheetW(tt, H, sig, sigB, 1.0);
-    float f = clamp(tt / H, 0.0, 1.0);
-    vec3 c = grad4(coolCore, cyan, blue, deep, 0.15, 0.7931, f);
-    vec3 mean = (grad4(coolCore, cyan, blue, deep, 0.15, 0.7931, 0.1) + grad4(coolCore, cyan, blue, deep, 0.15, 0.7931, 0.35) + grad4(coolCore, cyan, blue, deep, 0.15, 0.7931, 0.6) + grad4(coolCore, cyan, blue, deep, 0.15, 0.7931, 0.9)) * 0.25;
-    L += mix(c, mean, sstep(0.3, 1.2, sig / H)) * (w.x * 0.28 * mend);
-    Lb += mix(c, mean, sstep(0.3, 1.2, sigB / H)) * (w.y * 0.28 * mend);
-  }
-  vec3 G = vec3(0.0);
-  float wh = sqrt(0.0256 + envC * envC * cphi * cphi);
-  float dg = (uy - ya) / wh;
-  G += vec3(1.0, 0.97, 0.92) * (exp(-dg * dg) * 0.0315 / wh * mend * glow);
-  float nx = -0.0664 - uMotion.x / k + 0.2168;
-  float bxx = (x - nx) / 0.1849;
-  float byy = (uy - axis(nx) - 0.0333) / (0.0544 * mix(0.7, 1.0, min(amp, 1.0)));
-  G += mint * (exp(-bxx * bxx - byy * byy) * 1.4 * glow * sstep(0.0, 0.6, amp));
-  float hb = (uy - ya - 0.3 * hW) / (0.07 + 0.45 * hW + 0.3 * envC);
-  halo = exp(-hb * hb) * mend * smoothstep(0.0, 0.3, uIntro);
-  vec3 total = L + 0.16 * glow * Lb + 1.16 * G;
-  return total * 2.4 * uIntensity * smoothstep(0.0, 0.3, uIntro) * sstep(uIntro * 1.6, uIntro * 1.6 - 0.5, abs(x));
-}
-
-vec2 remap(vec2 p, float f, out float r, out float bend) {
-  r = min(length(p), 0.9995);
-  bend = pow(r, 5.17);
-  float k = clamp(uRefraction, 0.0, 1.8);
-  float sc = (1.0 - 0.278 * k * (1.0 - bend)) * (1.0 - 0.632 * k * bend) / (1.0 - 0.278 * k);
-  return p * sc * f;
-}
-
-void main() {
-  vec2 res = uResolution;
-  vec2 p = (gl_FragCoord.xy - 0.5 * res) / min(res.x, res.y);
-  float level = clamp(uLevel, 0.0, 1.0);
-  float appear = smoothstep(0.0, 0.35, uIntro);
-
-  if (uGlass > 0.5) {
-    float R = uRadius * mix(0.94, 1.0, uIntro) * (1.0 + 0.03 * uPulse);
-    float px = 1.0 / (min(res.x, res.y) * R);
-    vec2 pc = p / R;
-    float rho = length(pc);
-    if (rho > 1.0 + 2.0 * px) {
-      float sh = uLight * 0.07 * exp(-pow((rho - 0.985) / 0.07, 2.0)) * smoothstep(-0.6, 0.4, -pc.y) * appear * uOpacity;
-      fragColor = vec4(0.0, 0.0, 0.0, sh);
-      return;
-    }
-    float r;
-    float bend;
-    vec2 u = remap(pc, 1.0, r, bend);
-    float fp = 0.5 * max(length(dFdx(u)), length(dFdy(u)));
-    float halo;
-    float skip;
-    vec3 L = light(u, fp, bend, level, halo);
-    float ca = 0.02 * uDispersion * bend;
-    if (ca > 0.0015) {
-      float r2;
-      float b2;
-      L.r = light(remap(pc, 1.0 - ca, r2, b2), fp, bend, level, skip).r;
-      L.b = light(remap(pc, 1.0 + ca, r2, b2), fp, bend, level, skip).b;
-    }
-    vec3 col = 1.0 - exp(-L);
-    vec2 d = pc / max(rho, 1e-6);
-    float key = 0.4 * pow(max(0.0, d.x * 0.94 - d.y * 0.34), 6.0) + 0.2 * pow(max(0.0, -d.x * 0.5 + d.y * 0.87), 6.0);
-    float ring = exp(-pow((r - 0.985) / 0.011, 2.0));
-    float hzk = 0.25 + 0.7 * pow(max(0.0, -d.x * 0.6 + d.y * 0.8), 2.0) + pow(max(0.0, d.x * 0.8 - d.y * 0.6), 2.0);
-    float haze = exp(-pow((1.0 - r) / 0.09, 2.0)) * hzk * 0.13 * uRim;
-    vec3 orb;
-    if (uLight > 0.5) {
-      float lz = dot(d * r, vec2(-0.55, 0.83));
-      vec3 body = mix(vec3(0.885, 0.893, 0.915), vec3(0.972, 0.975, 0.983), 0.5 + 0.5 * lz);
-      float fres = smoothstep(0.8, 1.0, r);
-      body = mix(body, vec3(0.82, 0.83, 0.86), fres * fres * 0.5);
-      orb = lightInk(L, halo, body);
-      float spec = exp(-pow((r - 0.955) / 0.03, 2.0)) * pow(max(0.0, dot(d, vec2(-0.55, 0.83))), 3.0);
-      orb = mix(orb, vec3(1.0), clamp(spec * 0.85 * uRim + haze * 0.6, 0.0, 1.0));
-      float edge = exp(-pow((1.0 - r) / (0.01 + 1.2 * px), 2.0));
-      orb *= 1.0 - 0.12 * edge;
-    } else {
-      orb = vec3(0.04) + col * (1.0 + 0.1 * bend * uRim) + ring * key * uRim * (1.0 + 0.4 * level) + haze * vec3(1.0, 1.02, 1.04);
-      orb = grade(clamp(orb, 0.0, 1.0));
-    }
-    float inside = clamp((1.0 - rho) / px + 0.5, 0.0, 1.0) * appear;
-    vec3 rgb = orb * inside;
-    fragColor = vec4(rgb, max(inside * mix(0.92, 1.0, uLight), max(max(rgb.r, rgb.g), rgb.b))) * uOpacity;
-  } else {
-    float span = 0.5 * res.x / min(res.x, res.y);
-    vec2 u = p * (0.78 / span) + vec2(0.0, -0.15);
-    float fp = 0.5 * max(length(dFdx(u)), length(dFdy(u)));
-    float halo;
-    float fade = sstep(0.82, 0.55, abs(u.x));
-    vec3 L = light(u, fp, 0.0, level, halo) * fade;
-    vec3 col = grade(1.0 - exp(-L)) * appear;
-    if (uLight > 0.5) {
-      vec3 c = lightInk(L, halo * fade * 0.6, vec3(1.0));
-      float a = clamp(1.0 - min(c.r, min(c.g, c.b)), 0.0, 1.0) * appear;
-      fragColor = vec4((c - (1.0 - a)) * appear, a) * uOpacity;
-    } else {
-      fragColor = vec4(col, max(max(col.r, col.g), col.b)) * uOpacity;
-    }
-  }
-}
-`;
-var hexToRgb = (hex) => {
-	let h = String(hex).replace("#", "").trim();
-	if (h.length === 3) h = h.replace(/(.)/g, "$1$1");
-	const v = parseInt(h.slice(0, 6), 16);
-	if (!isFinite(v)) return [
-		1,
-		1,
-		1
-	];
-	return [
-		(v >> 16 & 255) / 255,
-		(v >> 8 & 255) / 255,
-		(v & 255) / 255
-	];
-};
-var clamp = (value, min, max) => Math.min(max, Math.max(min, value));
-var compile = (gl, type, source) => {
-	const shader = gl.createShader(type);
-	gl.shaderSource(shader, source);
-	gl.compileShader(shader);
-	return shader;
-};
-var createProgram = (gl) => {
-	const program = gl.createProgram();
-	gl.attachShader(program, compile(gl, gl.VERTEX_SHADER, VERT));
-	gl.attachShader(program, compile(gl, gl.FRAGMENT_SHADER, FRAG));
-	gl.bindAttribLocation(program, 0, "position");
-	gl.linkProgram(program);
-	if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return null;
-	return program;
-};
-var smooth = (a, b, x) => {
-	const k = Math.min(1, Math.max(0, (x - a) / (b - a)));
-	return k * k * (3 - 2 * k);
-};
-var speech = (t) => {
-	const phrase = smooth(-.8, -.3, .6 * Math.sin(t * 2.7) + .5 * Math.sin(t * 1.53 + 1.2));
-	const syllable = Math.max(0, Math.sin(t * 17 + 1.6 * Math.sin(t * 5.3)));
-	const stress = .6 + .4 * Math.sin(t * 3.7 + .7);
-	return phrase * (.35 + .65 * syllable) * (.25 + stress);
-};
-var DEFAULT_COLORS = [
-	"#d95b56",
-	"#ba5046",
-	"#ffa24c",
-	"#ffe0b3",
-	"#93f1ff",
-	"#3569fa",
-	"#193d9b"
-];
-function Strands({ colors = DEFAULT_COLORS, count = 3, speed = 1, amplitude = 1, waviness = 1, thickness = 1, glow = 1, taper = 1, spread = 1, hueShift = 0, intensity = 1, saturation = 1, opacity = 1, scale = 1, glass = true, refraction = 1, dispersion = 1, glassSize = 1, rim = 1, energy = .65, listening = false, level, interactive = true, clickPulse = true, intro = true, lightMode = false, maxDevicePixelRatio = 2, className = "", style }) {
-	const containerRef = import_react.useRef(null);
-	const propsRef = import_react.useRef({});
-	propsRef.current = {
-		colors,
-		count,
-		speed,
-		amplitude,
-		waviness,
-		thickness,
-		glow,
-		taper,
-		spread,
-		hueShift,
-		intensity,
-		saturation,
-		opacity,
-		scale,
-		glass,
-		refraction,
-		dispersion,
-		glassSize,
-		rim,
-		energy,
-		listening,
-		level,
-		interactive,
-		clickPulse,
-		intro,
-		lightMode,
-		maxDevicePixelRatio
-	};
-	import_react.useEffect(() => {
-		const container = containerRef.current;
-		if (!container) return;
-		const canvas = document.createElement("canvas");
-		canvas.style.display = "block";
-		canvas.style.width = "100%";
-		canvas.style.height = "100%";
-		canvas.setAttribute("aria-hidden", "true");
-		const gl = canvas.getContext("webgl2", {
-			alpha: true,
-			premultipliedAlpha: true,
-			antialias: false
-		});
-		if (!gl) return;
-		container.appendChild(canvas);
-		let program = null;
-		let buffer = null;
-		let loc = {};
-		const names = [
-			"uResolution",
-			"uMotion",
-			"uLevel",
-			"uColors",
-			"uCount",
-			"uAmplitude",
-			"uWaviness",
-			"uThickness",
-			"uGlow",
-			"uTaper",
-			"uSpread",
-			"uHueShift",
-			"uIntensity",
-			"uSaturation",
-			"uScale",
-			"uGlass",
-			"uRadius",
-			"uRefraction",
-			"uDispersion",
-			"uRim",
-			"uLean",
-			"uIntro",
-			"uPulse",
-			"uLight",
-			"uOpacity"
-		];
-		const setup = () => {
-			const next = createProgram(gl);
-			if (!next) return false;
-			program = next;
-			buffer = gl.createBuffer();
-			gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
-			gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([
-				-1,
-				-1,
-				3,
-				-1,
-				-1,
-				3
-			]), gl.STATIC_DRAW);
-			gl.enableVertexAttribArray(0);
-			gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
-			gl.useProgram(next);
-			loc = Object.fromEntries(names.map((name) => [name, gl.getUniformLocation(next, name)]));
-			gl.disable(gl.BLEND);
-			gl.clearColor(0, 0, 0, 0);
-			return true;
-		};
-		if (!setup()) {
-			canvas.remove();
-			return;
-		}
-		const query = typeof window.matchMedia === "function" ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
-		const st = {
-			clock: 0,
-			pace: 0,
-			activity: 0,
-			hover: 0,
-			hoverTarget: 0,
-			burst: 0,
-			lean: [0, 0],
-			leanTarget: [0, 0],
-			pulse: 0,
-			pulseV: 0,
-			introStart: -1,
-			intro: propsRef.current.intro ? 0 : 1,
-			visible: typeof IntersectionObserver === "undefined",
-			lost: false,
-			raf: 0,
-			last: 0,
-			width: 0,
-			height: 0,
-			speechT: 0,
-			paletteKey: "",
-			palette: {
-				flat: /* @__PURE__ */ new Float32Array(24),
-				count: 1
-			}
-		};
-		const resize = () => {
-			const dpr = Math.min(window.devicePixelRatio || 1, Math.max(.5, propsRef.current.maxDevicePixelRatio));
-			const w = Math.max(1, Math.round(container.clientWidth * dpr));
-			const h = Math.max(1, Math.round(container.clientHeight * dpr));
-			if (w !== st.width || h !== st.height) {
-				st.width = w;
-				st.height = h;
-				canvas.width = w;
-				canvas.height = h;
-			}
-		};
-		const updatePalette = (list) => {
-			const key = list.join(",");
-			if (key === st.paletteKey) return;
-			st.paletteKey = key;
-			const rgb = (list.length ? list : DEFAULT_COLORS).slice(0, MAX_COLORS).map(hexToRgb);
-			const flat = /* @__PURE__ */ new Float32Array(24);
-			for (let i = 0; i < ROLES; i++) {
-				const t = rgb.length > 1 ? i / 6 * (rgb.length - 1) : 0;
-				const a = Math.floor(t);
-				const b = Math.min(a + 1, rgb.length - 1);
-				const f = t - a;
-				flat.set(rgb[a].map((c, k) => c + (rgb[b][k] - c) * f), i * 3);
-			}
-			st.palette = {
-				flat,
-				count: ROLES
-			};
-		};
-		const draw = () => {
-			if (st.lost || !program) return;
-			const p = propsRef.current;
-			updatePalette(Array.isArray(p.colors) ? p.colors : []);
-			gl.viewport(0, 0, st.width, st.height);
-			gl.uniform2f(loc.uResolution, st.width, st.height);
-			const c = st.clock;
-			const sway = .75 + .45 * st.pace;
-			gl.uniform3f(loc.uMotion, (.26 * Math.sin(.53 * c) + .1 * Math.sin(1.19 * c + 1.3)) * sway, 1 + (.06 * Math.sin(.71 * c) + .035 * Math.sin(1.37 * c + .4)) * sway, .06 * Math.sin(.41 * c + 2) * sway);
-			gl.uniform1f(loc.uLevel, clamp(st.activity, 0, 1));
-			gl.uniform3fv(loc.uColors, st.palette.flat);
-			gl.uniform1i(loc.uCount, clamp(Math.round(p.count), 1, 3));
-			gl.uniform1f(loc.uAmplitude, p.amplitude);
-			gl.uniform1f(loc.uWaviness, p.waviness);
-			gl.uniform1f(loc.uThickness, p.thickness);
-			gl.uniform1f(loc.uGlow, p.glow);
-			gl.uniform1f(loc.uTaper, Math.max(.05, p.taper));
-			gl.uniform1f(loc.uSpread, p.spread);
-			gl.uniform1f(loc.uHueShift, p.hueShift);
-			gl.uniform1f(loc.uIntensity, p.intensity);
-			gl.uniform1f(loc.uSaturation, p.saturation);
-			gl.uniform1f(loc.uScale, Math.max(.05, p.scale));
-			gl.uniform1f(loc.uGlass, p.glass ? 1 : 0);
-			gl.uniform1f(loc.uRadius, .42 * p.glassSize);
-			gl.uniform1f(loc.uRefraction, p.refraction);
-			gl.uniform1f(loc.uDispersion, p.dispersion);
-			gl.uniform1f(loc.uRim, p.rim);
-			gl.uniform2f(loc.uLean, st.lean[0], st.lean[1]);
-			gl.uniform1f(loc.uIntro, st.intro);
-			gl.uniform1f(loc.uPulse, st.pulse);
-			gl.uniform1f(loc.uLight, p.lightMode ? 1 : 0);
-			gl.uniform1f(loc.uOpacity, p.opacity);
-			gl.clear(gl.COLOR_BUFFER_BIT);
-			gl.drawArrays(gl.TRIANGLES, 0, 3);
-		};
-		const frame = (now) => {
-			st.raf = 0;
-			const p = propsRef.current;
-			const dt = st.last ? clamp((now - st.last) / 1e3, 0, .05) : 0;
-			st.last = now;
-			const reduced = !!query?.matches;
-			if (st.introStart < 0 && st.visible) st.introStart = now;
-			if (p.intro && !reduced && st.introStart >= 0) {
-				const t = clamp((now - st.introStart) / 1400, 0, 1);
-				st.intro = 1 - Math.pow(1 - t, 3);
-			} else st.intro = 1;
-			st.hover += (st.hoverTarget - st.hover) * (1 - Math.exp(-dt / (st.hoverTarget > st.hover ? .25 : .6)));
-			for (let i = 0; i < 2; i++) st.lean[i] += (st.leanTarget[i] - st.lean[i]) * (1 - Math.exp(-dt / .35));
-			st.pulseV += (-170 * st.pulse - 14 * st.pulseV) * dt;
-			st.pulse += st.pulseV * dt;
-			st.burst *= Math.exp(-dt / .45);
-			if (p.listening && !reduced) st.speechT += dt;
-			const voice = typeof p.level === "number" ? clamp(p.level, 0, 1) : p.listening && !reduced ? speech(st.speechT) : 0;
-			const target = Math.min(1.2, Math.max(clamp(p.energy, 0, 1), voice) + st.hover * .18 + st.burst);
-			st.activity += (target - st.activity) * (1 - Math.exp(-dt / (target > st.activity ? .12 : .4)));
-			st.pace += (Math.min(1, st.activity) - st.pace) * (1 - Math.exp(-dt / .8));
-			if (!reduced) st.clock += dt * p.speed * (.6 + 1.6 * st.pace);
-			draw();
-			const settled = reduced && Math.abs(st.activity - target) < .001 && Math.abs(st.pulse) < .001 && Math.abs(st.pulseV) < .001 && st.burst < .001 && Math.abs(st.hover - st.hoverTarget) < .001 && Math.abs(st.lean[0] - st.leanTarget[0]) < .001 && Math.abs(st.lean[1] - st.leanTarget[1]) < .001;
-			if (st.visible && !document.hidden && !st.lost && !settled) st.raf = requestAnimationFrame(frame);
-		};
-		const wake = () => {
-			if (!st.raf && st.visible && !st.lost) {
-				st.last = 0;
-				st.raf = requestAnimationFrame(frame);
-			}
-		};
-		const local = (e) => {
-			const r = container.getBoundingClientRect();
-			const m = Math.min(r.width, r.height) || 1;
-			return [(e.clientX - r.left - r.width / 2) / (m / 2), (e.clientY - r.top - r.height / 2) / (m / 2)];
-		};
-		const onMove = (e) => {
-			if (!propsRef.current.interactive) return;
-			const [x, y] = local(e);
-			st.hoverTarget = clamp(1.6 - Math.hypot(x, y), 0, 1);
-			st.leanTarget = [clamp(x, -1.2, 1.2) * .8, clamp(-y, -1.2, 1.2) * .8];
-			wake();
-		};
-		const onLeave = () => {
-			st.hoverTarget = 0;
-			st.leanTarget = [0, 0];
-			wake();
-		};
-		const onDown = () => {
-			if (!propsRef.current.clickPulse) return;
-			st.pulseV += 5;
-			st.burst = Math.min(1.2, st.burst + .9);
-			wake();
-		};
-		const onLost = (e) => {
-			e.preventDefault();
-			st.lost = true;
-			if (st.raf) cancelAnimationFrame(st.raf);
-			st.raf = 0;
-		};
-		const onRestored = () => {
-			st.lost = false;
-			if (setup()) wake();
-		};
-		canvas.addEventListener("webglcontextlost", onLost);
-		canvas.addEventListener("webglcontextrestored", onRestored);
-		container.addEventListener("pointermove", onMove);
-		container.addEventListener("pointerleave", onLeave);
-		container.addEventListener("pointerdown", onDown);
-		const resizeObserver = new ResizeObserver(() => {
-			resize();
-			draw();
-		});
-		resizeObserver.observe(container);
-		resize();
-		let intersection = null;
-		if (typeof IntersectionObserver !== "undefined") {
-			intersection = new IntersectionObserver((entries) => {
-				st.visible = entries[entries.length - 1].isIntersecting;
-				if (st.visible) wake();
-			});
-			intersection.observe(container);
-		}
-		const onVisibility = () => {
-			if (!document.hidden) wake();
-		};
-		document.addEventListener("visibilitychange", onVisibility);
-		wake();
-		return () => {
-			if (st.raf) cancelAnimationFrame(st.raf);
-			canvas.removeEventListener("webglcontextlost", onLost);
-			canvas.removeEventListener("webglcontextrestored", onRestored);
-			container.removeEventListener("pointermove", onMove);
-			container.removeEventListener("pointerleave", onLeave);
-			container.removeEventListener("pointerdown", onDown);
-			document.removeEventListener("visibilitychange", onVisibility);
-			resizeObserver.disconnect();
-			intersection?.disconnect();
-			if (program) gl.deleteProgram(program);
-			if (buffer) gl.deleteBuffer(buffer);
-			gl.getExtension("WEBGL_lose_context")?.loseContext();
-			canvas.remove();
-		};
-	}, []);
-	return /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-		ref: containerRef,
-		className: `relative h-full w-full bg-transparent [-webkit-tap-highlight-color:transparent] ${className}`.trim(),
-		style
-	});
-}
 var NEON = ["#3ef0e0", "#b06bff"];
 function GlitchTitle({ text, size = "2rem" }) {
 	return /* @__PURE__ */ import_jsx_runtime.jsx(GlitchText, {
@@ -5310,32 +4710,7 @@ function CosmosField() {
 		}) : null]
 	});
 }
-function appendForkedBolt(out, x, y, angle, length, width, depth, alpha, hue) {
-	const steps = depth === 0 ? 7 : 4;
-	let cx = x;
-	let cy = y;
-	let a = angle;
-	const stepLen = length / steps;
-	for (let i = 0; i < steps; i++) {
-		a += (Math.random() - .5) * (depth === 0 ? .62 : .78);
-		const nx = cx + Math.cos(a) * stepLen * (.78 + Math.random() * .44);
-		const ny = cy + Math.sin(a) * stepLen * (.78 + Math.random() * .44);
-		const fade = 1 - i / steps * .68;
-		out.push({
-			x1: cx,
-			y1: cy,
-			x2: nx,
-			y2: ny,
-			width: Math.max(.45, width * fade),
-			alpha: alpha * fade,
-			hue
-		});
-		if (depth < 2 && i > 0 && i < steps - 1 && Math.random() < (depth === 0 ? .48 : .28)) appendForkedBolt(out, nx, ny, a + (Math.random() < .5 ? -1 : 1) * (.42 + Math.random() * .52), length * (.42 + Math.random() * .2), width * .58, depth + 1, alpha * .85, hue === "cyan" ? "blue" : "violet");
-		cx = nx;
-		cy = ny;
-	}
-}
-function RadialLightningCanvas({ boostRef, goldAura }) {
+function EnergyFlowCanvas({ boostRef, goldAura }) {
 	const ref = import_react.useRef(null);
 	import_react.useEffect(() => {
 		const canvas = ref.current;
@@ -5344,9 +4719,31 @@ function RadialLightningCanvas({ boostRef, goldAura }) {
 		if (!ctx) return;
 		const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
 		let raf = 0;
-		let lastGen = 0;
-		let bolts = [];
-		const sparks = [];
+		const filaments = Array.from({ length: 14 }, (_, i) => {
+			const roll = i % 3;
+			return {
+				baseAngle: i / 14 * Math.PI * 2 + Math.sin(i * 2.1) * .14,
+				spread: .18 + i % 4 * .06,
+				curve: (i % 2 === 0 ? 1 : -1) * (.28 + i % 3 * .16),
+				freq: 2.1 + i % 4 * .45,
+				phase: i * .85,
+				speed: .34 + i % 5 * .07,
+				lenScale: .86 + i % 3 * .22,
+				hue: roll === 0 ? "cyan" : roll === 1 ? "blue" : "violet",
+				width: 1.15 + i % 3 * .35
+			};
+		});
+		const particles = Array.from({ length: 24 }, (_, i) => {
+			const roll = i % 3;
+			return {
+				angle: i / 24 * Math.PI * 2 + i * .37,
+				radius: .35 + i * 19 % 100 / 145,
+				speed: .08 + i % 5 * .025,
+				swayPhase: i * 1.1,
+				size: .8 + i % 3 * .45,
+				hue: roll === 0 ? "cyan" : roll === 1 ? "blue" : "violet"
+			};
+		});
 		const resize = () => {
 			const rect = canvas.getBoundingClientRect();
 			const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -5357,91 +4754,107 @@ function RadialLightningCanvas({ boostRef, goldAura }) {
 		resize();
 		const ro = new ResizeObserver(resize);
 		ro.observe(canvas);
-		const regenerate = (w, h, energy) => {
-			const cx = w / 2;
-			const cy = h / 2;
-			const baseR = Math.min(w, h) * .22;
-			const count = Math.round(8 + energy * 14);
-			const next = [];
-			for (let i = 0; i < count; i++) {
-				const angle = i / count * Math.PI * 2 + (Math.random() - .5) * .42;
-				const ox = cx + Math.cos(angle) * baseR * (.8 + Math.random() * .35);
-				const oy = cy + Math.sin(angle) * baseR * (.8 + Math.random() * .35);
-				const len = baseR * (.65 + energy * 1.15) * (.75 + Math.random() * .55);
-				const roll = Math.random();
-				const hue = roll < .32 ? "cyan" : roll < .68 ? "blue" : "violet";
-				appendForkedBolt(next, ox, oy, angle, len, 1.3 + energy * 1.4, 0, .5 + energy * .5, hue);
-			}
-			bolts = next;
-			sparks.length = 0;
-			const sparkCount = Math.round(12 + energy * 24);
-			for (let i = 0; i < sparkCount; i++) {
-				const a = Math.random() * Math.PI * 2;
-				const d = baseR * (.95 + Math.random() * (.9 + energy * .9));
-				sparks.push({
-					x: cx + Math.cos(a) * d,
-					y: cy + Math.sin(a) * d,
-					r: .7 + Math.random() * 1.5,
-					a: .35 + Math.random() * .65,
-					c: goldAura ? "#f7d982" : Math.random() < .5 ? "#60a5fa" : "#c084fc"
-				});
-			}
+		let last = performance.now();
+		let elapsed = 0;
+		const strokeColor = (hue, alpha, core = false) => {
+			if (goldAura) return core ? `rgba(255, 245, 200, ${alpha})` : hue === "violet" ? `rgba(176, 107, 255, ${alpha * .85})` : `rgba(240, 193, 74, ${alpha})`;
+			if (core) return hue === "cyan" ? `rgba(180, 248, 255, ${alpha})` : hue === "blue" ? `rgba(190, 220, 255, ${alpha})` : `rgba(222, 198, 255, ${alpha})`;
+			return hue === "cyan" ? `rgba(62, 240, 224, ${alpha})` : hue === "blue" ? `rgba(79, 134, 255, ${alpha})` : `rgba(155, 92, 255, ${alpha})`;
 		};
 		const draw = (now) => {
+			const dt = Math.min(.05, Math.max(0, (now - last) / 1e3));
+			last = now;
+			if (!reduced) elapsed += dt;
 			const rect = canvas.getBoundingClientRect();
 			const w = rect.width;
 			const h = rect.height;
 			ctx.clearRect(0, 0, w, h);
-			const phase = now / 1e3 % 2.4 / 2.4;
-			const wave = Math.exp(-Math.pow((phase - .32) / .14, 2)) + .72 * Math.exp(-Math.pow((phase - .72) / .16, 2));
-			boostRef.current *= .92;
-			const energy = reduced ? .25 : Math.min(1, .18 + wave * .72 + boostRef.current);
+			boostRef.current *= Math.pow(.28, dt);
+			const breath = .5 + .5 * Math.sin(elapsed * .9);
+			const energy = Math.min(1, .5 + breath * .22 + boostRef.current * .35);
 			const cx = w / 2;
 			const cy = h / 2;
-			const rad = Math.min(w, h) * (.4 + energy * .16);
+			const baseR = Math.min(w, h) * .21;
+			const rad = Math.min(w, h) * (.42 + breath * .06 + boostRef.current * .08);
 			const aura = ctx.createRadialGradient(cx, cy, rad * .08, cx, cy, rad);
 			if (goldAura) {
-				aura.addColorStop(0, `rgba(240, 193, 74, ${.28 * energy})`);
-				aura.addColorStop(.45, `rgba(176, 107, 255, ${.18 * energy})`);
+				aura.addColorStop(0, `rgba(240, 193, 74, ${.2 * energy})`);
+				aura.addColorStop(.5, `rgba(176, 107, 255, ${.12 * energy})`);
 				aura.addColorStop(1, "rgba(0, 0, 0, 0)");
 			} else {
-				aura.addColorStop(0, `rgba(56, 189, 248, ${.32 * energy})`);
-				aura.addColorStop(.42, `rgba(99, 102, 241, ${.24 * energy})`);
-				aura.addColorStop(.7, `rgba(124, 58, 237, ${.14 * energy})`);
+				aura.addColorStop(0, `rgba(62, 240, 224, ${.2 * energy})`);
+				aura.addColorStop(.45, `rgba(86, 114, 248, ${.15 * energy})`);
+				aura.addColorStop(.75, `rgba(147, 51, 234, ${.09 * energy})`);
 				aura.addColorStop(1, "rgba(0, 0, 0, 0)");
 			}
 			ctx.fillStyle = aura;
 			ctx.fillRect(0, 0, w, h);
-			if (!reduced && now - lastGen > 72 - energy * 24) {
-				lastGen = now;
-				regenerate(w, h, energy);
-			} else if (bolts.length === 0) regenerate(w, h, energy);
 			ctx.globalCompositeOperation = "lighter";
 			ctx.lineCap = "round";
-			for (const b of bolts) {
+			ctx.lineJoin = "round";
+			const segments = 18;
+			for (const f of filaments) {
+				const pulsePos = (elapsed * f.speed + f.phase * .17) % 1;
+				const maxLen = baseR * (.9 + f.lenScale * (.55 + boostRef.current * .32));
+				const pts = [];
+				for (let s = 0; s <= segments; s++) {
+					const u = s / segments;
+					const swirl = f.curve * u * u + Math.sin(u * f.freq * Math.PI - elapsed * 1.4 + f.phase) * f.spread * Math.sin(u * Math.PI * .85);
+					const a = f.baseAngle + swirl + Math.sin(elapsed * .45 + f.phase) * .08;
+					const dist = baseR * .62 + maxLen * u;
+					pts.push({
+						x: cx + Math.cos(a) * dist,
+						y: cy + Math.sin(a) * dist
+					});
+				}
+				const startPt = pts[0];
+				const endPt = pts[segments];
+				const grad = ctx.createLinearGradient(startPt.x, startPt.y, endPt.x, endPt.y);
+				const tailStop = Math.max(.05, pulsePos - .22);
+				const headStop = Math.min(.95, pulsePos + .18);
+				grad.addColorStop(0, strokeColor(f.hue, .22 * energy));
+				grad.addColorStop(tailStop, strokeColor(f.hue, .12 * energy));
+				grad.addColorStop(Math.min(.98, Math.max(.02, pulsePos)), strokeColor(f.hue, .62 * energy));
+				grad.addColorStop(headStop, strokeColor(f.hue, .12 * energy));
+				grad.addColorStop(1, strokeColor(f.hue, 0));
 				ctx.beginPath();
-				ctx.moveTo(b.x1, b.y1);
-				ctx.lineTo(b.x2, b.y2);
-				ctx.lineWidth = b.width * 3.1;
-				ctx.strokeStyle = goldAura ? `rgba(240, 193, 74, ${b.alpha * .36})` : b.hue === "cyan" ? `rgba(56, 189, 248, ${b.alpha * .48})` : b.hue === "blue" ? `rgba(59, 130, 246, ${b.alpha * .52})` : `rgba(147, 51, 234, ${b.alpha * .46})`;
+				ctx.moveTo(pts[0].x, pts[0].y);
+				for (let s = 1; s < pts.length; s++) {
+					const prev = pts[s - 1];
+					const curr = pts[s];
+					ctx.quadraticCurveTo(prev.x, prev.y, (prev.x + curr.x) / 2, (prev.y + curr.y) / 2);
+				}
+				ctx.lineTo(endPt.x, endPt.y);
+				ctx.lineWidth = f.width * 2.5;
+				ctx.strokeStyle = grad;
+				ctx.stroke();
+				const coreGrad = ctx.createLinearGradient(startPt.x, startPt.y, endPt.x, endPt.y);
+				coreGrad.addColorStop(0, strokeColor(f.hue, .1 * energy, true));
+				coreGrad.addColorStop(tailStop, strokeColor(f.hue, .08 * energy, true));
+				coreGrad.addColorStop(Math.min(.98, Math.max(.02, pulsePos)), strokeColor(f.hue, .72 * energy, true));
+				coreGrad.addColorStop(headStop, strokeColor(f.hue, .06 * energy, true));
+				coreGrad.addColorStop(1, strokeColor(f.hue, 0, true));
+				ctx.lineWidth = f.width * .7;
+				ctx.strokeStyle = coreGrad;
 				ctx.stroke();
 			}
-			for (const b of bolts) {
+			for (const p of particles) {
+				if (!reduced) {
+					p.radius += dt * p.speed * (1 + boostRef.current * .65);
+					p.angle += dt * .11;
+					if (p.radius > 1.2) p.radius -= .92;
+				}
+				const fade = Math.sin((p.radius - .28) / .92 * Math.PI);
+				if (fade <= 0) continue;
+				const dist = baseR * (.65 + p.radius * 1.2);
+				const sway = Math.sin(elapsed * 1.1 + p.swayPhase) * .06;
+				const x = cx + Math.cos(p.angle + sway) * dist;
+				const y = cy + Math.sin(p.angle + sway) * dist;
+				ctx.fillStyle = strokeColor(p.hue, fade * .65 * energy, true);
 				ctx.beginPath();
-				ctx.moveTo(b.x1, b.y1);
-				ctx.lineTo(b.x2, b.y2);
-				ctx.lineWidth = b.width * .85;
-				ctx.strokeStyle = goldAura ? `rgba(255, 245, 200, ${b.alpha * .82})` : b.hue === "cyan" ? `rgba(210, 248, 255, ${b.alpha * .92})` : b.hue === "blue" ? `rgba(205, 226, 255, ${b.alpha * .88})` : `rgba(232, 210, 255, ${b.alpha * .85})`;
-				ctx.stroke();
-			}
-			for (const sp of sparks) {
-				ctx.fillStyle = sp.c;
-				ctx.globalAlpha = sp.a * (.45 + energy * .55);
-				ctx.beginPath();
-				ctx.arc(sp.x, sp.y, sp.r, 0, Math.PI * 2);
+				ctx.arc(x, y, p.size, 0, Math.PI * 2);
 				ctx.fill();
 			}
-			ctx.globalAlpha = 1;
 			ctx.globalCompositeOperation = "source-over";
 			if (!reduced) raf = requestAnimationFrame(draw);
 		};
@@ -5463,59 +4876,34 @@ function ElectricMark() {
 	return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 		className: "pi-note-mark relative size-full cursor-pointer select-none",
 		onClick: () => {
-			boostRef.current = 1;
+			boostRef.current = .85;
 			setGoldAura((v) => !v);
 		},
-		title: "Tap to surge lightning",
-		children: [/* @__PURE__ */ import_jsx_runtime.jsx(RadialLightningCanvas, {
+		title: "Tap to shift energy aura",
+		children: [/* @__PURE__ */ import_jsx_runtime.jsx(EnergyFlowCanvas, {
 			boostRef,
 			goldAura
 		}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 			className: "pi-note-float relative z-10 size-full",
 			children: /* @__PURE__ */ import_jsx_runtime.jsx(ElectricLogo, {
 				src: "/pi-note-mark.svg",
-				color: goldAura ? "#fff3b0" : "#5eeeff",
+				color: goldAura ? "#f7d982" : "#5eeeff",
 				glowColor: goldAura ? "#f0c14a" : "#7c3aed",
-				scale: .74,
-				intensity: 1.38,
-				glow: 1.55,
-				thickness: 1.4,
+				scale: .76,
+				intensity: 1.16,
+				glow: 1.32,
+				thickness: 1.28,
 				strands: 5,
-				bend: .48,
-				crackle: 1.55,
-				arcs: 3,
-				flicker: .55,
-				fill: .04,
-				speed: 2.15,
+				bend: .72,
+				crackle: .55,
+				arcs: 1,
+				flicker: .08,
+				fill: .06,
+				speed: 1.05,
 				interactive: true,
 				theme: "dark"
 			})
 		})]
 	});
 }
-function StrandOrb({ className }) {
-	return /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-		className: cn("size-16 shrink-0", className),
-		"aria-hidden": true,
-		children: /* @__PURE__ */ import_jsx_runtime.jsx(Strands, {
-			colors: [
-				"#3ef0e0",
-				"#9ff7ee",
-				"#b06bff",
-				"#f0c14a",
-				"#5b4dff"
-			],
-			count: 4,
-			speed: .8,
-			amplitude: .85,
-			thickness: 1.05,
-			glow: 1.05,
-			glass: true,
-			glassSize: .9,
-			energy: .68,
-			interactive: true,
-			intro: true
-		})
-	});
-}
-export { StrandOrb as a, PageEnter as i, ElectricMark as n, Strands as o, GlitchTitle as r, cn as s, CosmosField as t };
+export { PageEnter as i, ElectricMark as n, GlitchTitle as r, CosmosField as t };

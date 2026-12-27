@@ -28,7 +28,6 @@ export function DropView({ onVote }: { onVote: () => void }) {
         artist: meta.artist.slice(0, 80),
         description: meta.description,
         lyrics: meta.lyrics,
-        piosNotice: meta.piosNotice,
         kind: /\bAI\b/i.test(meta.title) ? "AI" : "Human",
         youtubeUrl: `https://www.youtube.com/watch?v=${meta.id}`,
         art: meta.art,
@@ -38,7 +37,7 @@ export function DropView({ onVote }: { onVote: () => void }) {
         toast.error("Library is full. Remove a submission first.");
         return;
       }
-      toast.success("In the ring. Description, lyrics and the PiOS notice came from the video.");
+      toast.success("In the ring. Description and lyrics came from the video.");
       setYoutube("");
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "Could not read that video.");
@@ -52,7 +51,7 @@ export function DropView({ onVote }: { onVote: () => void }) {
       <header>
         <GlitchTitle text="Drop" size="2.4rem" />
         <p className="mt-1 max-w-prose text-sm text-muted">
-          The YouTube link is the only thing you submit. The video is the stream. Its description is split into the write-up, the lyric sheet and the PiOS notice.
+          The YouTube link is the only thing you submit. The video is the stream. Its description and lyric sheet are read straight from the video page.
         </p>
       </header>
 
